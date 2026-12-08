@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import { contact } from '../../content/site';
+---
+<Base title="Thank you" description="Your message reached Modular Midrise." sheet="G-901" sheetName="Contact received">
+  <section class="pagehead wrap">
+    <p class="sheetno">G-901 · Contact received</p>
+    <h1>Thank you. Your message is in.</h1>
+    <p class="lede">We read every inquiry and reply within two business days. For anything urgent, email <a href={`mailto:${contact.email}`}>{contact.email}</a> or call <a href={contact.phoneHref}>{contact.phone}</a>.</p>
+    <div class="btn-row"><a class="btn btn--ghost" href="/">Back to the home page</a></div>
+  </section>
+</Base>

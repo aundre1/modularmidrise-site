@@ -1,6 +1,6 @@
 // Structured site content. Numbers come from facts.ts only.
 export const contact = {
-  email: 'info@modularmidrise.com',
+  email: 'aundre@modularmidrise.com',
   phone: '+1 516-810-5622',
   phoneHref: 'tel:+15168105622',
   location: 'New York metro, site selection underway',
