@@ -1,32 +1,74 @@
 ---
 import Base from '../../layouts/Base.astro';
-import InquiryForm from '../../components/InquiryForm.astro';
 import { contact } from '../../content/site';
+const review = import.meta.env.PUBLIC_STAGING === '1';
 ---
-<Base title="Contact" description="Request the investor brief, discuss a pilot, propose a partnership or reach the team." sheet="G-901" sheetName="Contact">
-  <section class="pagehead wrap">
-    <p class="sheetno">G-901 · Contact</p>
-    <h1>Talk to us.</h1>
-    <p class="lede">Investor brief, a pilot on your building, a partnership or press. One form; we reply personally.</p>
-  </section>
-  <section class="section">
-    <div class="wrap cgrid">
-      <InquiryForm />
-      <aside class="cside">
-        <dl>
-          <div><dt class="mono">Email</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
-          <div><dt class="mono">Phone</dt><dd><a href={contact.phoneHref}>{contact.phone}</a></dd></div>
-          <div><dt class="mono">Factory</dt><dd>{contact.location}</dd></div>
-          <div><dt class="mono">Company</dt><dd>Modular Midrise LLC, an AoRa Development company</dd></div>
-        </dl>
-      </aside>
-    </div>
+<Base title="Contact" description="Discuss a pilot, request investor information or propose a partnership.">
+  <header class="wrap inner-head"><h1 data-heading>Discuss a pilot.</h1><p class="lede" data-intro>Tell us what you’re building and which scope you want to test.</p></header>
+  <section class="wrap">
+    {review && <p class="preview-note">Staging preview. Use sample details only. Test inquiries are not sent to the live inbox.</p>}
+    <form action="/api/contact" method="post" class="lead-form">
+      <label for="type">Inquiry type</label>
+      <select id="type" name="type" required><option value="pilot">Developer or GC pilot</option><option value="investor">Investor information</option><option value="partner">Partnership</option></select>
+      <div class="field-grid">
+        <label>Name<input name="name" autocomplete="name" maxlength="120" required /></label>
+        <label>Work email<input type="email" name="email" autocomplete="email" maxlength="200" required /></label>
+        <label>Organization<input name="organization" autocomplete="organization" maxlength="200" /></label>
+        <label>Role<input name="role" autocomplete="organization-title" maxlength="120" /></label>
+      </div>
+      <fieldset data-pilot><legend>Project details (optional)</legend><div class="field-grid">
+        <label>Location<input name="location" maxlength="200" /></label><label>Estimated units<input name="units" maxlength="40" /></label><label>Target timing<input name="timing" maxlength="120" /></label>
+      </div></fieldset>
+      <label>How can we help?<textarea name="message" maxlength="4000" rows="5" required></textarea></label>
+      <div class="sr-only" aria-hidden="true"><label>Leave blank<input name="company_site" tabindex="-1" autocomplete="off" /></label></div>
+      <input type="hidden" name="submission_id" value="" />
+      <p class="muted">We use your information to review and respond to this inquiry. <a href="/privacy/">Privacy</a></p>
+      <button class="btn" type="submit">Send inquiry</button><p data-result role="status" aria-live="polite"></p>
+    </form>
+    {review ? <p class="muted">For a real inquiry, contact Modular Midrise at <a href={'mailto:'+contact.email}>{contact.email}</a>.</p> : <p>Prefer email? <a href={'mailto:'+contact.email}>{contact.email}</a></p>}
   </section>
 </Base>
+<script>
+  const form=document.querySelector<HTMLFormElement>('.lead-form')!;
+  const select=form.querySelector<HTMLSelectElement>('select')!;
+  const pilot=form.querySelector<HTMLFieldSetElement>('[data-pilot]')!;
+  const button=form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+  const status=form.querySelector<HTMLElement>('[data-result]')!;
+  const heading=document.querySelector<HTMLElement>('[data-heading]')!;
+  const intro=document.querySelector<HTMLElement>('[data-intro]')!;
+  const id=form.querySelector<HTMLInputElement>('[name=submission_id]')!;
+  const copy:Record<string,[string,string]>={pilot:['Discuss a pilot.','Tell us what you’re building and which scope you want to test.'],investor:['Request investor information.','Tell us about your organization and investment focus.'],partner:['Propose a partnership.','Tell us what you can support in fabrication, automation or field validation.']};
+  const q=new URL(location.href).searchParams;
+  if (Object.hasOwn(copy,q.get('type')??'')) select.value=q.get('type')!;
+  const refresh=()=>{[heading.textContent,intro.textContent]=copy[select.value];pilot.disabled=pilot.hidden=select.value!=='pilot';};
+  select.addEventListener('change',refresh);refresh();
+  const failures:Record<string,string>={invalid:'Check your name, email and message and try again.',rate_limited:'Too many attempts. Wait a few minutes before retrying.',unavailable:'Intake is unavailable right now. Try again or use the email link below.'};
+  if (q.has('error')) status.textContent=failures[q.get('error')!]??failures.unavailable;
+  id.value=crypto.randomUUID?.()??'';
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    button.disabled=true;status.textContent='Sending…';
+    try{
+      const response=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))});
+      const result=await response.json();
+      if(response.ok&&result.ok) {
+        status.textContent=result.test?'Test inquiry recorded. No email was sent.':'Inquiry received. We’ll review it and follow up.';
+        form.reset();refresh();id.value=crypto.randomUUID?.()??'';
+      } else status.textContent=failures[result.error]??failures.unavailable;
+    }catch{status.textContent=failures.unavailable;}
+    finally{button.disabled=false;}
+  });
+</script>
 <style>
-  .cgrid { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(2rem, 5vw, 5rem); }
-  .cside dl { margin: 0; display: grid; gap: 1.5rem; border-top: 1px solid var(--rule); padding-top: 1.5rem; }
-  .cside dt { color: var(--mute); margin-bottom: 0.35rem; }
-  .cside dd { margin: 0; }
-  @media (max-width: 860px) { .cgrid { grid-template-columns: 1fr; } }
+.lead-form{display:grid;gap:1.1rem;max-width:45rem;margin-bottom:2rem}
+label{display:grid;gap:.35rem;font-weight:550}
+input,select,textarea{font:inherit;padding:.6rem .7rem;background:var(--raised);border:1px solid #4c594c;color:var(--paper);border-radius:2px;width:100%;min-width:0}
+textarea{resize:vertical}
+.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.95rem}
+fieldset{margin:0;border:1px solid var(--rule);padding:1rem}
+legend{padding:0 .4rem;color:var(--paper-2)}
+.lead-form button{justify-self:start}.lead-form button:disabled{opacity:.6;cursor:wait}
+.preview-note{padding:.8rem 1rem;border-left:3px solid var(--lime);background:var(--raised)}
+[data-result]:empty{display:none}
+@media(max-width:540px){.field-grid{grid-template-columns:1fr}}
 </style>

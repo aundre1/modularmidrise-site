@@ -1,66 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-import SectionHead from '../components/SectionHead.astro';
-import InquiryForm from '../components/InquiryForm.astro';
-import Status from '../components/Status.astro';
-import Dim from '../components/Dim.astro';
-import Fact from '../components/Fact.astro';
-import { gates } from '../content/site';
+import Targets from '../components/Targets.astro';
+import NextStep from '../components/NextStep.astro';
 ---
-<Base title="Investors" description="The thesis, the milestones and how capital moves in stages behind measured gates. Request the investor brief for detail." sheet="G-101" sheetName="Investors">
-  <section class="pagehead wrap">
-    <p class="sheetno">G-101 · Investors</p>
-    <h1>A factory for the part of housing that robots can already build.</h1>
-    <p class="lede">The public page carries the thesis and the milestones. Financial detail is shared in the investor brief after a short review.</p>
-    <div class="btn-row"><a class="btn" href="#brief">Request the investor brief</a></div>
-  </section>
-  <section class="section" aria-labelledby="th">
-    <div class="wrap">
-      <Dim label="Thesis" left="01" right="G-101" />
-      <SectionHead no="01" label="Thesis" title="Four reasons this works now." id="th" />
-      <ol class="thesis">
-        <li><h3>The robots exist</h3><p>Framing, board, finishing and vision QA robots run in panel plants today. We combine them; we do not invent them.</p></li>
-        <li><h3>Flat parts, not boxes</h3><p>Finishing happens on flat tables where robots work best, and parts ship dense to any height in our range.</p></li>
-        <li><h3>Demand before the plant</h3><p>A planned pipeline gives a first plant a starting load, and the plant sells to outside developers from day one.</p></li>
-        <li><h3>Capital behind gates</h3><p>Each stage of capital is released by a measured result, so a failed test costs a stage, not the company.</p></li>
-      </ol>
-      <div class="ifacts">
-        <Fact id="finishedBeforeSite" size="md" />
-        <Fact id="hardCost" size="md" />
-        <Fact id="scheduleKit" size="md" />
-      </div>
-    </div>
-  </section>
-  <section class="section" aria-labelledby="ms">
-    <div class="wrap">
-      <Dim label="Milestones" left="02" right="G-301" />
-      <SectionHead no="02" label="Milestones" title="What each stage proves." id="ms" />
-      <ol class="schedule ms">
-        {gates.map((g, i) => <li><span class="mono">Gate {i + 1}</span><h3>{g.name}</h3><p class="muted">{g.exit}</p><Status value={g.status} /></li>)}
-      </ol>
-    </div>
-  </section>
-  <section class="section" id="brief" aria-labelledby="br">
-    <div class="wrap brief">
-      <SectionHead no="03" label="Investor brief" title="Request the investor brief." id="br">
-        <p>Tell us who you are. We reply personally, usually within two business days, and share the brief and data room after a short call.</p>
-      </SectionHead>
-      <InquiryForm type="investor" />
-    </div>
-  </section>
+<Base title="Investors" description="Review the Modular Midrise validation milestones and request private investor information.">
+  <header class="wrap inner-head"><h1>Invest in measured progress.</h1><p class="lede">The plan advances from an inspected bay to a priced floor, a qualified first line, and expansion supported by committed demand.</p></header>
+  <div class="wrap"><Targets /><section class="content-block"><h2>What the pilot must answer.</h2><p>We’ll compare accepted output, labor after transport and installation, and installed cost against an equivalent conventional scope.</p><a class="section-link" href="/roadmap/">Review the validation milestones</a></section>
+  <NextStep title="Request investor information." text="Introduce your organization and investment focus. We’ll review your request and follow up directly." href="/contact/?type=investor" button="Request investor information" /></div>
 </Base>
-<style>
-  .thesis { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; counter-reset: t; }
-  .thesis li { border-top: 1px solid var(--lime); padding-top: 1.25rem; counter-increment: t; }
-  .thesis li::before { content: '0' counter(t); font: 400 var(--s-0)/1 var(--mono); color: var(--lime); display: block; margin-bottom: 1rem; }
-  .thesis h3 { font-size: var(--s-3); margin-bottom: 0.6rem; }
-  .thesis p { color: var(--paper-2); font-size: var(--s-1); }
-  .ifacts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 4rem; }
-  .ms li { display: grid; grid-template-columns: 5rem 1fr 2fr auto; gap: 1.5rem; align-items: baseline; }
-  .ms .mono { color: var(--lime); }
-  .ms h3 { font-size: var(--s-3); }
-  .ms p { margin: 0; font-size: var(--s-1); }
-  .brief { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(2rem, 5vw, 4rem); }
-  @media (max-width: 900px) { .thesis, .ifacts { grid-template-columns: 1fr 1fr; } .ms li { grid-template-columns: 1fr auto; } .ms li p { grid-column: 1 / -1; } .brief { grid-template-columns: 1fr; } }
-  @media (max-width: 560px) { .thesis, .ifacts { grid-template-columns: 1fr; } }
-</style>

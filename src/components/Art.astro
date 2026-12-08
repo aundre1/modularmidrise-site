@@ -1,0 +1,12 @@
+---
+interface Props { name: string; alt: string; eager?: boolean; sizes?: string }
+const {name,alt,eager=false,sizes='(min-width: 900px) 56vw, 100vw'}=Astro.props;
+const set=(ext:string)=>[640,1024,1440].map(w=>'/img/'+name+'-'+w+'.'+ext+' '+w+'w').join(', ');
+---
+<figure class="art">
+  <picture>
+    <source type="image/avif" srcset={set('avif')} sizes={sizes} />
+    <img src={'/img/'+name+'-1024.webp'} srcset={set('webp')} sizes={sizes} alt={alt} width="1672" height="941" loading={eager?'eager':'lazy'} fetchpriority={eager?'high':'auto'} decoding="async" />
+  </picture>
+  <figcaption>Concept illustration</figcaption>
+</figure>

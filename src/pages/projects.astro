@@ -1,38 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import Fact from '../components/Fact.astro';
-import Figure from '../components/Figure.astro';
-import Doors from '../components/Doors.astro';
-import { projects } from '../content/site';
+import NextStep from '../components/NextStep.astro';
+import { facts } from '../content/facts';
 ---
-<Base title="Projects" description="AoRa Center in Mount Vernon, the proposed lead project, and AoRa Development's planned pipeline: planned demand, not contracted." sheet="G-401" sheetName="Projects">
-  <section class="pagehead wrap">
-    <p class="sheetno">G-401 · Projects</p>
-    <h1>Planned demand for a first plant.</h1>
-    <p class="lede">AoRa Development’s planned buildings give a first plant a starting load. They are planned, not contracted, and they do not prove the product. Outside developers must follow.</p>
-  </section>
-  <section class="section">
-    <div class="wrap projects">
-      {projects.map((p) => (
-        <article class="proj">
-          <p class="mono proj__status">{p.status}</p>
-          <h2>{p.name}</h2>
-          <p class="mono muted">{p.place}</p>
-          <p>{p.text}</p>
-          <Fact id={p.factId} size="md" />
-        </article>
-      ))}
-      <Figure src="/img/concept-building-night" alt="A concept mid rise apartment building at night." ratio="4 / 3" />
-    </div>
-  </section>
-  <Doors />
+<Base title="Proposed projects" description="AoRa Center in Mount Vernon and the proposed Grasslands factory site in Valhalla.">
+  <header class="wrap inner-head"><h1>Proposed projects.</h1><p class="lede">A candidate building for the first priced floor and a proposed location for manufacturing.</p></header>
+  <div class="wrap"><div class="split-cards">
+    <article id="aora-center"><span class="status-label">Proposed lead project</span><h2>AoRa Center</h2><p>Mount Vernon, New York</p><p>{facts.aoraCenterHomes.value} planned homes. The next step would be to select a representative floor and compare the installed kit with an equivalent conventional scope.</p></article>
+    <article id="grasslands"><span class="status-label">Proposed factory site</span><h2>Grasslands Campus</h2><p>Valhalla, New York</p><p>Site control and lease terms remain open. The first line will depend on site terms, equipment acceptance criteria and funded floor releases.</p></article>
+  </div><NextStep /></div>
 </Base>
-<style>
-  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); }
-  .proj { border-top: 1px solid var(--lime); padding-top: 1.5rem; display: grid; gap: 0.75rem; align-content: start; }
-  .proj__status { color: var(--lime); margin: 0; }
-  .proj h2 { font-size: var(--s-5); }
-  .proj > p:not(.mono) { color: var(--paper-2); }
-  .projects :global(.fig) { grid-column: 1 / -1; }
-  @media (max-width: 800px) { .projects { grid-template-columns: 1fr; } }
-</style>
+<style>.split-cards h2{font-size:var(--s-5);margin:.85rem 0}.split-cards p+p{margin-top:.8rem}</style>

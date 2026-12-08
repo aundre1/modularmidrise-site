@@ -20,16 +20,16 @@ export const facts = {
   finishedBeforeSite: f({
     id: 'finishedBeforeSite',
     value: '80%',
-    label: 'of the building finished before it reaches the site',
+    label: 'Complete at delivery',
     tag: 'Target',
     note: 'Share of baseline installation and finishing labor within the kit scope performed in the factory before shipment.',
   }),
   roboticSteps: f({
     id: 'roboticSteps',
     value: '80%',
-    label: 'of panel line steps done by robots',
+    label: 'Factorywide autonomy',
     tag: 'Target',
-    note: 'Share of process steps automated on the flat panel lines (walls, facade, casework) by year three of operation.',
+    note: 'Share of baseline direct factory work minutes performed without human intervention across the factory, including kitting, checks, rework and recovery. Supplier and field work are reported separately.',
   }),
   stories: f({
     id: 'stories',

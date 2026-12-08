@@ -7,19 +7,14 @@ export const contact = {
 };
 
 export const nav = [
-  { href: '/system/', label: 'System', sheet: 'A-101' },
-  { href: '/factory/', label: 'Factory', sheet: 'A-201' },
-  { href: '/robotics/', label: 'Robotics', sheet: 'A-301' },
-  { href: '/impact/', label: 'Impact', sheet: 'G-001' },
-  { href: '/investors/', label: 'Investors', sheet: 'G-101' },
-];
-
-export const footerNav = [
-  { href: '/proof/', label: 'Why this time is different' },
+  { href: '/system/', label: 'System' },
   { href: '/roadmap/', label: 'Roadmap' },
   { href: '/projects/', label: 'Projects' },
+];
+export const footerNav = [
+  { href: '/energy/', label: 'Energy' },
+  { href: '/investors/', label: 'Investors' },
   { href: '/partners/', label: 'Partners' },
-  { href: '/team/', label: 'Team' },
   { href: '/contact/', label: 'Contact' },
   { href: '/privacy/', label: 'Privacy' },
 ];

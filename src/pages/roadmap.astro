@@ -1,45 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-import Status from '../components/Status.astro';
-import Doors from '../components/Doors.astro';
-import { gates } from '../content/site';
+import Art from '../components/Art.astro';
+import NextStep from '../components/NextStep.astro';
+import { gates, views } from '../content/public';
 ---
-<Base title="Roadmap" description="Five gates in order, each with an exit test: platform definition, mock up apartment bay, priced floor, pilot cell, full plant." sheet="G-301" sheetName="Roadmap">
-  <section class="pagehead wrap">
-    <p class="sheetno">G-301 · Roadmap</p>
-    <h1>Five gates. None opens until the one before it is measured.</h1>
-    <p class="lede">Status is evidence status, not a promise. Each gate has a test it must pass before capital and people move to the next.</p>
-  </section>
-  <section class="section">
-    <div class="wrap">
-      <ol class="gates">
-        {gates.map((g, i) => (
-          <li class="gate">
-            <div class="gate__num"><span class="mono">Gate</span><span class="gate__n">{i + 1}</span></div>
-            <div>
-              <div class="gate__top"><h2>{g.name}</h2><Status value={g.status} /></div>
-              <p class="mono gate__when">{g.when}</p>
-              <p>{g.scope}</p>
-              <p class="gate__exit"><span class="mono">Exit test</span> {g.exit}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-  <Doors />
+<Base title="Pilot roadmap" description="From a tested apartment bay to a priced floor, first line and expansion on committed demand.">
+  <header class="wrap inner-head"><h1>Prove the bay. Price the floor.</h1><p class="lede">Each phase advances on evidence from the previous one.</p></header>
+  <div class="wrap editorial roadmap"><div>{gates.map(g=><article class="milestone"><span class="status-label">Planned</span><h2>{g.title}</h2><p>{g.detail}</p><p><strong>Evidence to advance</strong><br />{g.evidence}</p></article>)}</div><Art name="bay" alt={views[1].alt} /></div>
+  <div class="wrap"><NextStep /></div>
 </Base>
-<style>
-  .gates { list-style: none; margin: 0; padding: 0; counter-reset: g; }
-  .gate { display: grid; grid-template-columns: 8rem 1fr; gap: 2rem; padding-block: 2.5rem; border-top: 1px solid var(--rule); }
-  .gate__num { display: grid; gap: 0.5rem; align-content: start; }
-  .gate__num .mono { color: var(--mute); }
-  .gate__n { font-size: var(--s-6); line-height: 0.9; color: var(--lime); font-weight: 420; }
-  .gate__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: baseline; }
-  .gate h2 { font-size: var(--s-5); }
-  .gate__when { color: var(--mute); margin: 0.75rem 0 1rem; }
-  .gate p { color: var(--paper-2); max-width: 46rem; }
-  .gate__exit { border-left: 2px solid var(--lime); padding-left: 1rem; color: var(--paper) !important; }
-  .gate__exit .mono { color: var(--lime); display: block; margin-bottom: 0.35rem; }
-  @media (max-width: 700px) { .gate { grid-template-columns: 1fr; gap: 1rem; } .gate__num { grid-auto-flow: column; justify-content: start; align-items: baseline; gap: 0.75rem; } }
-</style>
+<style>.roadmap{align-items:start;padding-top:0}.milestone{border-top:1px solid var(--rule);padding:1.2rem 0}.milestone h2{font-size:var(--s-4);margin-top:.65rem}.milestone p{margin:.65rem 0!important}.milestone strong{color:var(--paper)}</style>

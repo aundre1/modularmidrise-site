@@ -1,0 +1,10 @@
+---
+import { facts } from '../content/facts';
+---
+<div class="targets">
+  {[facts.finishedBeforeSite,facts.roboticSteps].map(f => <article>
+    <div class="target-num">{f.value}<span class="status-label">Target</span></div>
+    <h3>{f.label}</h3>
+    <p>{f.note}</p>
+  </article>)}
+</div>

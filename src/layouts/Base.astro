@@ -1,11 +1,10 @@
 ---
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
-import AskFactory from '../components/AskFactory.astro';
 import { nav, footerNav, contact } from '../content/site';
 
 interface Props { title: string; description: string; sheet?: string; sheetName?: string; ogImage?: string }
-const { title, description, sheet = 'G-000', sheetName = 'Cover', ogImage = '/img/og.jpg' } = Astro.props;
+const { title, description, ogImage = '/img/og.jpg' } = Astro.props;
 const fullTitle = title === 'Modular Midrise' ? 'Modular Midrise: the robotic kit of parts for mid rise housing' : `${title} | Modular Midrise`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const path = Astro.url.pathname;
@@ -16,10 +15,10 @@ const year = 2026;
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <script is:inline>document.documentElement.classList.add('js')</script>
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
+  <meta name="robots" content={import.meta.env.PUBLIC_STAGING === "1" ? "noindex, nofollow" : "index, follow"} />
   <meta name="theme-color" content="#060706" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta property="og:type" content="website" />
@@ -70,7 +69,7 @@ const year = 2026;
       <div class="ftr__top">
         <div>
           <Logo size={72} />
-          <p class="muted ftr__line">A robotic kit of parts factory for 5 to 20 story apartment buildings. An AoRa Development company.</p>
+          <p class="muted ftr__line">A factory finished kit of parts for multifamily construction. An AoRa Development initiative.</p>
         </div>
         <nav aria-label="Footer">
           <ul>
@@ -80,20 +79,12 @@ const year = 2026;
         <div class="ftr__contact">
           <a href={`mailto:${contact.email}`}>{contact.email}</a>
           <a href={contact.phoneHref}>{contact.phone}</a>
-          <span class="muted">Factory: {contact.location}</span>
+          <span class="muted">Westchester, New York</span>
         </div>
       </div>
-      <dl class="titleblock" aria-label="Sheet information">
-        <div><dt>Project</dt><dd>Modular Midrise</dd></div>
-        <div><dt>Sheet</dt><dd>{sheet}</dd></div>
-        <div><dt>Title</dt><dd>{sheetName}</dd></div>
-        <div><dt>Issued</dt><dd>Dec 2026</dd></div>
-        <div class="titleblock__note"><dt>Note</dt><dd>Figures are tagged Target, Company estimate or Source. Images marked Concept are illustrations, not built work.</dd></div>
-      </dl>
-      <p class="muted ftr__legal">© {year} Modular Midrise LLC. <a href="/privacy/">Privacy</a></p>
+      <p class="muted ftr__legal">© {year} Modular Midrise. <a href="/privacy/">Privacy</a></p>
     </div>
   </footer>
-  <AskFactory />
 </body>
 </html>
 

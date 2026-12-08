@@ -1,103 +1,68 @@
 ---
 import Base from '../layouts/Base.astro';
-import SectionHead from '../components/SectionHead.astro';
-import WallXray from '../components/WallXray.astro';
-import Meter from '../components/Meter.astro';
-import Fact from '../components/Fact.astro';
-import Figure from '../components/Figure.astro';
-import Dim from '../components/Dim.astro';
-import Doors from '../components/Doors.astro';
-import { kit, connectionsList } from '../content/site';
+import Art from '../components/Art.astro';
+import NextStep from '../components/NextStep.astro';
+import { views } from '../content/public';
 ---
-<Base title="The kit of parts" description="Walls, facades, floors and pods arrive finished. Peel a wall panel layer by layer and see the four connections that join every panel." sheet="A-101" sheetName="System">
-  <section class="pagehead wrap">
-    <p class="sheetno">A-101 · System</p>
-    <h1>One kit of parts for every building from 5 to 20 stories.</h1>
-    <p class="lede">Flat parts on a slim floor steel frame. Walls carry their own plumbing and wiring, facades arrive with windows in, bathrooms arrive as finished pods. The site sets, connects and seals.</p>
-  </section>
-
-  <section class="section" aria-labelledby="xray-title">
-    <div class="wrap">
-      <Dim label="Wall X ray" left="01" right="Detail 1/A-101" />
-      <SectionHead no="01" label="Wall X ray" title="Peel a factory finished wall, layer by layer." id="xray-title">
-        <p>Drag the slider or pick a layer. Every layer is done in the factory; only the four connections are made on site.</p>
-      </SectionHead>
-      <WallXray />
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="conn-title">
-    <div class="wrap">
-      <Dim label="The four connections" left="02" right="Detail 2/A-101" />
-      <div class="conn">
-        <SectionHead no="02" label="Panel to panel" title="Four standard connections on every panel edge." id="conn-title">
-          <p>Same height, same offset, every panel. Built from listed products in use today, so inspectors see parts they know.</p>
-        </SectionHead>
-        <Fact id="connections" note />
+<Base title="The system" description="Explore how a factory finished kit of parts fits together, from facade panels to service walls and finished floors.">
+  <header class="wrap inner-head"><h1>Explore the kit of parts.</h1><p class="lede">Select a view and a component to see where factory work ends and field work begins.</p></header>
+  <section class="wrap" data-explorer aria-label="Kit explorer">
+    <nav class="explorer-nav" aria-label="Assembly views">{views.map((v,i)=><a href={'#'+v.key} aria-current={i===0?'true':undefined}>{v.title}</a>)}</nav>
+    {views.map((v,vi)=><section id={v.key} data-view class="explorer-view" aria-label={v.title}>
+      <div class="explorer-art">
+        <Art name={v.key} alt={v.alt} eager={vi===0} />
+        {v.parts.map((part,i)=><button type="button" class="hotspot" style={'--x:'+part.x+'%;--y:'+part.y+'%'} data-part={i} aria-label={'Show '+part.title} aria-controls={v.key+'-part-'+i} aria-pressed={i===0?'true':'false'}><span aria-hidden="true">{i+1}</span></button>)}
       </div>
-      <ol class="conn__list">
-        {connectionsList.map((c, i) => (
-          <li><span class="mono conn__no">C{i + 1}</span><h3>{c.name}</h3><p class="muted">{c.detail}</p></li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="parts-title">
-    <div class="wrap">
-      <Dim label="Parts schedule" left="03" right="A-102" />
-      <SectionHead no="03" label="What arrives finished" title="Five part families. Under 400 purchased part numbers." id="parts-title" />
-      <div class="parts">
-        <ul class="schedule">
-          {kit.map((k) => (
-            <li class="parts__row">
-              <h3>{k.name}</h3>
-              <dl>
-                <div><dt class="mono">Factory</dt><dd>{k.finished}</dd></div>
-                <div><dt class="mono">Site</dt><dd>{k.site}</dd></div>
-              </dl>
-            </li>
-          ))}
-        </ul>
-        <div class="parts__side">
-          <Figure src="/img/concept-facade-robot" alt="A robot arm sets a window into a facade panel on a factory table." ratio="4 / 5" />
-          <Fact id="partNumbers" size="md" />
-          <Fact id="stories" size="md" note />
-        </div>
+      <div class="part-area">
+        <h2>{v.title}</h2>
+        <div class="part-nav" aria-label="Components">{v.parts.map((part,i)=><button type="button" data-part={i} aria-pressed={i===0?'true':'false'} aria-controls={v.key+'-part-'+i}>{part.title}</button>)}</div>
+        {v.parts.map((part,i)=><article class="part-info" id={v.key+'-part-'+i} data-info aria-live="polite">
+          <h3>{part.title}</h3><dl><dt>In the factory</dt><dd>{part.factory}</dd><dt>Onsite</dt><dd>{part.field}</dd></dl>
+        </article>)}
       </div>
-    </div>
+    </section>)}
   </section>
-
-  <section class="section" aria-labelledby="meter-title">
-    <div class="wrap">
-      <Dim label="The 80% meter" left="04" right="A-103" />
-      <SectionHead no="04" label="Schedule and carry" title="Half the schedule. Every month saved is carry that is not paid." id="meter-title">
-        <p>Move the sliders to size a building. The numbers are illustrative and labeled; the method is shown under them.</p>
-      </SectionHead>
-      <Meter />
-    </div>
-  </section>
-  <Doors />
+  <div class="wrap"><NextStep /></div>
 </Base>
-<style>
-  .conn { display: grid; grid-template-columns: 2fr 1fr; gap: 3rem; align-items: end; }
-  .conn__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--rule); }
-  .conn__list li { padding: 1.5rem 1.5rem 1.5rem 0; border-right: 1px solid var(--rule); }
-  .conn__list li + li { padding-left: 1.5rem; }
-  .conn__list li:last-child { border-right: 0; }
-  .conn__no { color: var(--lime); }
-  .conn__list h3 { font-size: var(--s-3); margin: 0.75rem 0 0.5rem; }
-  .conn__list p { font-size: var(--s-1); margin: 0; }
-  .parts { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(2rem, 5vw, 4rem); }
-  .parts__row { display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem; }
-  .parts__row h3 { font-size: var(--s-3); }
-  .parts__row dl { margin: 0; display: grid; gap: 0.75rem; }
-  .parts__row dt { color: var(--lime); margin-bottom: 0.25rem; }
-  .parts__row dd { margin: 0; font-size: var(--s-1); color: var(--paper-2); }
-  .parts__side { display: grid; gap: 2.5rem; align-content: start; }
-  @media (max-width: 900px) {
-    .conn, .parts, .parts__row { grid-template-columns: 1fr; }
-    .conn__list { grid-template-columns: 1fr 1fr; }
-    .conn__list li, .conn__list li + li { padding: 1.25rem 1rem 1.25rem 0; border-right: 0; border-bottom: 1px solid var(--rule); }
+<script>
+  const explorer = document.querySelector('[data-explorer]');
+  if(explorer){
+    const views = [...explorer.querySelectorAll<HTMLElement>('[data-view]')];
+    const links = [...explorer.querySelectorAll<HTMLAnchorElement>('.explorer-nav a')];
+    const selectView=()=>{
+      const active = views.find(v => '#'+v.id===location.hash) ?? views[0];
+      views.forEach(v=>{v.hidden=v!==active});
+      links.forEach(l=>{if(l.hash==='#'+active.id) l.setAttribute('aria-current','true'); else l.removeAttribute('aria-current')});
+    };
+    for(const view of views){
+      const buttons=[...view.querySelectorAll<HTMLButtonElement>('[data-part]')];
+      const infos=[...view.querySelectorAll<HTMLElement>('[data-info]')];
+      const selectPart=(index:number)=>{
+        buttons.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.part) === index)));
+        infos.forEach((info,i)=>{info.hidden=i!==index});
+      };
+      buttons.forEach(b=>b.addEventListener('click',()=>selectPart(Number(b.dataset.part))));
+      selectPart(0);
+    }
+    explorer.classList.add('is-interactive');
+    selectView();
+    window.addEventListener('hashchange',selectView);
   }
+</script>
+<style>
+  .explorer-nav,.part-nav { display:flex; flex-wrap:wrap; gap:.55rem; margin-bottom:1.4rem; }
+  .explorer-nav a,.part-nav button { background:var(--raised); border:1px solid var(--rule); padding:.6rem .85rem; font:inherit; color:var(--paper); text-decoration:none; cursor:pointer; }
+  .explorer-nav a[aria-current],.part-nav button[aria-pressed="true"] { border-color:var(--lime); color:var(--lime); }
+  .explorer-view { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); gap:clamp(1rem,4vw,3.4rem); margin-bottom:2rem; align-items:start; }
+  .explorer-view[hidden],.part-info[hidden] { display:none; }
+  .explorer-art { position:relative; }
+  .hotspot,.part-nav { display:none; }
+  .is-interactive .part-nav { display:flex; }
+  .is-interactive .hotspot { display:grid; place-items:center; position:absolute; top:var(--y); left:var(--x); transform:translate(-50%,-50%); width:2.65rem; height:2.65rem; border-radius:50%; border:2px solid var(--lime); background:#080b06; color:var(--lime); font:600 1rem/1 var(--mono); cursor:pointer; }
+  .hotspot[aria-pressed="true"] { background:var(--lime); color:var(--lime-ink); }
+  .part-area h2 { font-size:1.7rem; margin:0 0 1rem; }
+  .part-info { padding:1rem; background:var(--raised); border:1px solid var(--rule); }
+  .part-info h3 { font-size:1.3rem; }.part-info dl,.part-info dd { margin:0; }
+  .part-info dt { color:var(--lime); font-size:.9rem; margin-top:.8rem; }.part-info dd { color:var(--paper-2); }
+  @media(max-width:800px){.explorer-view{grid-template-columns:1fr}.is-interactive .hotspot{display:none}}
 </style>

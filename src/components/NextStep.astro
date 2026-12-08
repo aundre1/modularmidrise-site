@@ -1,0 +1,7 @@
+---
+const { href = '/contact/?type=pilot', button = 'Discuss a pilot', title = 'Bring us a building to test.', text = 'Share the location, approximate unit count and timing. We’ll start with the scope that could make a useful pilot.' } = Astro.props;
+---
+<section class="next-step">
+  <div><h2>{title}</h2><p>{text}</p></div>
+  <a class="btn" href={href}>{button}</a>
+</section>

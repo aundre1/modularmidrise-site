@@ -1,169 +1,36 @@
 ---
 import Base from '../layouts/Base.astro';
-import HeroModel from '../components/HeroModel.astro';
-import SectionHead from '../components/SectionHead.astro';
-import Fact from '../components/Fact.astro';
-import Figure from '../components/Figure.astro';
-import Status from '../components/Status.astro';
-import Dim from '../components/Dim.astro';
-import TeamGrid from '../components/TeamGrid.astro';
-import PartnerList from '../components/PartnerList.astro';
-import Doors from '../components/Doors.astro';
-import { kit, stations, graveyard } from '../content/site';
+import Art from '../components/Art.astro';
+import Targets from '../components/Targets.astro';
+import NextStep from '../components/NextStep.astro';
+import { facts } from '../content/facts';
+import { views, gates } from '../content/public';
 ---
-<Base title="Modular Midrise" description="A robotic kit of parts factory for 5 to 20 story apartment buildings in New York. Target: 80% of the building finished before it reaches the site." sheet="G-000" sheetName="Cover">
-  <HeroModel />
-
-  <section class="section" aria-labelledby="kit-title">
-    <div class="wrap">
-      <Dim label="What arrives finished" left="01" right="A-101" />
-      <div class="split">
-        <SectionHead no="01" label="The kit of parts" title="Walls, facades and floors arrive done. The site connects them." id="kit-title">
-          <p>One catalog of flat parts for every building from 5 to 20 stories. Robots finish them on flat tables, where robots already work well. The site sets, connects and seals.</p>
-        </SectionHead>
-        <Figure src="/img/concept-crane-flatpack" alt="A crane lifts a flat packed facade panel into place on a mid rise frame at dusk." ratio="4 / 3" />
-      </div>
-      <ul class="schedule kitlist">
-        <li class="kitlist__head mono" aria-hidden="true"><span>Part</span><span>Done in the factory</span><span>Done on site</span></li>
-        {kit.map((k) => (
-          <li class="kitlist__row">
-            <h3>{k.name}</h3>
-            <p><span class="sr-only">Done in the factory: </span>{k.finished}</p>
-            <p class="muted"><span class="sr-only">Done on site: </span>{k.site}</p>
-          </li>
-        ))}
-      </ul>
-      <p class="more"><a href="/system/">See the system and peel a wall layer by layer</a></p>
+<Base title="Modular Midrise" description="A factory finished kit of parts for multifamily construction. Explore the system and discuss a pilot.">
+  <section class="wrap hero">
+    <div class="hero-copy">
+      <p class="eyebrow">An AoRa Development initiative</p>
+      <h1>Build more of the building <em>before it reaches the site.</em></h1>
+      <p>Modular Midrise is developing a factory finished kit of parts for multifamily construction.</p>
+      <div class="btn-row"><a class="btn" href="/contact/?type=pilot">Discuss a pilot</a><a class="btn btn--ghost" href="/system/">Explore the system</a></div>
+    </div>
+    <Art name={views[0].key} alt={views[0].alt} eager />
+  </section>
+  <section class="wrap target-band" aria-label="Operating targets"><Targets /></section>
+  <section class="wrap editorial">
+    <div><p class="eyebrow">The first demonstration</p><h2>Start with one apartment bay.</h2><p>Finish the bay, ship it and erect it. Measure what survives transport, what connects cleanly and how much work stays onsite.</p><a class="section-link" href="/roadmap/">See the pilot plan</a></div>
+    <Art name={views[1].key} alt={views[1].alt} />
+  </section>
+  <section class="wrap">
+    <div class="section-heading"><h2>One bay to a production line.</h2><a class="section-link" href="/roadmap/">View the roadmap</a></div>
+    <div class="gate-strip">{gates.map(g => <article><h3>{g.title}</h3><p>{g.evidence}</p></article>)}</div>
+  </section>
+  <section class="wrap projects-home">
+    <div class="section-heading"><h2>The first opportunities.</h2><a class="section-link" href="/projects/">Explore the projects</a></div>
+    <div class="split-cards">
+      <article><span class="status-label">Proposed lead project</span><h3><a href="/projects/#aora-center">AoRa Center</a></h3><p>{facts.aoraCenterHomes.value} planned homes in Mount Vernon. A candidate for the first priced floor package.</p></article>
+      <article><span class="status-label">Proposed factory site</span><h3><a href="/projects/#grasslands">Grasslands Campus</a></h3><p>Valhalla, New York. Site control and lease terms remain open.</p></article>
     </div>
   </section>
-
-  <section class="section factory" aria-labelledby="factory-title">
-    <div class="wrap">
-      <Dim label="The factory in one scroll" left="02" right="A-201" />
-      <div class="split split--rev">
-        <Figure src="/img/concept-factory-hall" alt="Two robotic wall panel lines in a factory hall at night, robot arms placing board on flat tables." ratio="16 / 11" />
-        <SectionHead no="02" label="The robotic factory" title="Nine stations, in flow order, from steel coil to a truck loaded by floor." id="factory-title">
-          <p>Each station says how proven it is today. Most of the line is equipment already in production in panel plants worldwide; the MEP cobot cell and flat finishing are where we build new.</p>
-        </SectionHead>
-      </div>
-      <ol class="flow">
-        {stations.map((s, i) => (
-          <li>
-            <span class="mono flow__no">{String(i + 1).padStart(2, '0')}</span>
-            <span class="flow__name">{s.name}</span>
-            <Status value={s.maturity} />
-          </li>
-        ))}
-      </ol>
-      <p class="more"><a href="/factory/">Walk the line in 3D</a></p>
-    </div>
-  </section>
-
-  <section class="section proof" aria-labelledby="proof-title">
-    <div class="wrap">
-      <Dim label="Proof" left="03" right="G-002" />
-      <SectionHead no="03" label="What is real today" title="The team has done this before. The robots already work elsewhere." id="proof-title">
-        <p>The factory is the plan. The proof is everything around it: built modular work by this team, and robots in production at other plants, each with a source.</p>
-      </SectionHead>
-      <div class="proof__cols">
-        <div>
-          <h3 class="proof__h mono">Our team’s built work</h3>
-          <div class="facts2">
-            <Fact id="prototypeHours" note />
-            <Fact id="beachModules" note />
-          </div>
-          <p class="proof__cred">Aundre Oldacre is Past Chair of the National Institute of Building Sciences Off Site Construction Council.</p>
-        </div>
-        <div>
-          <h3 class="proof__h mono">Robots in production elsewhere</h3>
-          <div class="facts3">
-            <Fact id="promiseHomes" size="md" />
-            <Fact id="layoutFaster" size="md" />
-            <Fact id="drywallDays" size="md" />
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="why-title">
-    <div class="wrap">
-      <Dim label="Why this time is different" left="04" right="G-003" />
-      <SectionHead no="04" label="The modular graveyard" title="Modular has failed before. Here is what failed, and what we do instead." id="why-title" />
-      <ol class="schedule grave">
-        {graveyard.slice(0, 4).map((g) => (
-          <li class="grave__row">
-            <p class="mono grave__year">{g.year}</p>
-            <h3>{g.name}</h3>
-            <p class="muted">{g.why}</p>
-            <p class="grave__answer">{g.answer}</p>
-          </li>
-        ))}
-      </ol>
-      <p class="more"><a href="/proof/">The full timeline and our answers</a></p>
-    </div>
-  </section>
-
-  <section class="section impact" aria-labelledby="impact-title">
-    <div class="wrap">
-      <Dim label="Impact" left="05" right="G-001" />
-      <SectionHead no="05" label="Housing impact" title="The country is short millions of homes. Factories build almost none of them." id="impact-title" />
-      <div class="facts4">
-        <Fact id="shortage" />
-        <Fact id="offsiteShare" />
-        <Fact id="homesPerYear" />
-        <Fact id="pipeline" note />
-      </div>
-      <p class="more"><a href="/impact/">The impact case for grant reviewers</a></p>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="team-title">
-    <div class="wrap">
-      <Dim label="Team and partners" left="06" right="G-201" />
-      <SectionHead no="06" label="Who builds it" title="A developer, an architect and a manufacturing engineer, with named partners." id="team-title" />
-      <TeamGrid compact />
-      <h3 class="partners-h mono">Partners</h3>
-      <PartnerList />
-      <p class="more"><a href="/team/">Team</a> · <a href="/partners/">Partners and open roles</a></p>
-    </div>
-  </section>
-
-  <Doors />
+  <div class="wrap"><NextStep /></div>
 </Base>
-
-<style>
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; margin-bottom: 3rem; }
-  .split--rev { grid-template-columns: 1.1fr 1fr; }
-  .more { margin-top: 2rem; font-weight: 560; }
-  .more a { text-decoration-color: var(--lime); }
-  .more a::after { content: ' →'; color: var(--lime); }
-  .kitlist__head { display: grid; grid-template-columns: 1fr 2fr 1.4fr; gap: 1.5rem; color: var(--mute); padding-block: 0.9rem !important; }
-  .kitlist__row { display: grid; grid-template-columns: 1fr 2fr 1.4fr; gap: 1.5rem; }
-  .kitlist__row h3 { font-size: var(--s-3); }
-  .kitlist__row p { margin: 0; font-size: var(--s-1); }
-  .flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
-  .flow li { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 1.1rem 1.25rem; display: grid; gap: 0.6rem; }
-  .flow__no { color: var(--lime); }
-  .flow__name { font-size: var(--s-2); font-weight: 520; }
-  .proof__cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); }
-  .proof__h { color: var(--lime); margin-bottom: 2rem; font-size: var(--s-0); font-weight: 400; }
-  .facts2, .facts3 { display: grid; gap: 2.5rem; }
-  .proof__cred { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); color: var(--paper-2); }
-  .grave__row { display: grid; grid-template-columns: 6rem 1fr 2fr 2fr; gap: 1.5rem; align-items: baseline; }
-  .grave__row h3 { font-size: var(--s-3); }
-  .grave__row p { margin: 0; font-size: var(--s-1); }
-  .grave__year { color: var(--mute); }
-  .grave__answer { color: var(--paper); border-left: 2px solid var(--lime); padding-left: 1rem; }
-  .facts4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
-  .partners-h { color: var(--lime); margin: 4rem 0 1rem; font-size: var(--s-0); font-weight: 400; }
-  @media (max-width: 960px) {
-    .split, .split--rev, .proof__cols { grid-template-columns: 1fr; }
-    .facts4 { grid-template-columns: 1fr 1fr; }
-    .flow { grid-template-columns: 1fr 1fr; }
-    .grave__row { grid-template-columns: 1fr; gap: 0.5rem; }
-    .kitlist__head { display: none !important; }
-    .kitlist__row { grid-template-columns: 1fr; gap: 0.5rem; }
-  }
-  @media (max-width: 560px) { .facts4, .flow { grid-template-columns: 1fr; } }
-</style>

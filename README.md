@@ -1,45 +1,19 @@
-# modularmidrise.com
+# Modular Midrise
 
-Static Astro site plus a small Node server, hosted on Railway (D27). Project `modularmidrise`: service `web` (this repo, `main` branch, auto deploy) and `Postgres` (inquiries).
+Astro frontend and Railway Express service, developed from the existing repository. The public site uses the 80/80 targets and proposed site labels. The staging target is a separate private ChatGPT Site.
 
-## Run
+## Run locally
 
-```sh
-npm install
-npm run dev          # http://localhost:4321 (pages only; the form needs the server)
-npm run build        # static site to dist/
-npm start            # server: dist/ plus /api/contact and /api/assistant on $PORT (default 8080)
-npm run check        # astro check
-npm run audit:claims # must print 0 hit(s) in site files
-```
+- Node 22 or later. Run `npm ci` and `npm run check`.
+- `npm run dev` serves the frontend. `npm run build && npm start` also serves the live API.
+- In an approved Railway environment, configure Postgres via `DATABASE_URL`, mail via `SMTP_USER` / `SMTP_PASS` and a verified shared `NOTIFY_TO`. Follow `.env.example`. Use the Railway proxy only with the intended deployment topology. Verify the form under real email configuration before public cutover.
+- Private Sites staging uses `PUBLIC_STAGING=1 npm run build` followed by `node scripts/build-sites.mjs`. It stores test IDs, type, timestamp and rate identifiers in its own D1 database. It discards the name, organization, email and message. It does not send to the live inbox. Old test records age out opportunistically on submission.
+- Run `node --test scripts/site.test.mjs` after building the private staging artifact. The test runs the Worker against isolated SQLite. The stage targets a separate private repository. Do not push staging source to a public branch unless explicitly approved.
+- To regenerate responsive imagery, extract the artwork pack then run `npm run images -- /absolute/path/to/extracted-art`.
 
-On this Windows machine run Astro with stdin closed (`node node_modules/astro/bin/astro.mjs build < /dev/null`): `npx astro build` can hang waiting on a prompt.
+## Launch checklist
 
-`postcss.config.cjs` must stay in the site root: a parent folder has a Tailwind PostCSS config that breaks the build otherwise.
-
-## Server environment (Railway service `web`)
-
-| Variable | Purpose |
-|---|---|
-| `DATABASE_URL` | `${{Postgres.DATABASE_URL}}`; the `inquiries` table is created on start |
-| `SMTP_USER` | aundre@modularmidrise.com |
-| `SMTP_PASS` | Google app password, entered by Aundre in Railway only. Without it inquiries are saved, not emailed |
-| `NOTIFY_TO` | Where inquiry emails go (aundre@modularmidrise.com) |
-| `CANONICAL_HOST` | www.modularmidrise.com; other hostnames redirect 301 (Railway preview domains excepted) |
-| `ANTHROPIC_API_KEY`, `ASSISTANT_ENABLED=1` | Turn on `/api/assistant` (D17). Off by default |
-| `ASSISTANT_MONTHLY_CAP` | Requests per month before the assistant stops (default 2000) |
-| `PUBLIC_ASSISTANT_ENABLED=1` | Build time flag that renders the "Ask the factory" button |
-
-`GET /healthz` reports database, email and assistant state without values.
-
-## Content
-
-- Numbers: `src/content/facts.ts` only. Structured content: `src/content/site.ts`.
-- Images: `npm run images` rebuilds `public/img` from the source art (paths in `scripts/optimize-images.mjs`).
-- 3D posters: serve the site, open each scene page with `?poster`, call `window.__mmSnapshot('<scene>')`, save the WebP data to `poster-<scene>.raw`, then `node scripts/make-posters.mjs <dir>`.
-
-## Deploy
-
-Push to `main`; Railway builds (`npm run build`) and starts (`npm start`). Domain: www is canonical (CNAME to Railway); the apex forwards 301 to https://www at GoDaddy (D30). MX and TXT records are never touched.
-
-Design rules: `DESIGN.md`. Plan and decisions: `../PLAN.md`.
+1. Review the private staging site, concept imagery, founder and contact copy, and publicly visible milestone status.
+2. Verify the inbox owner, SMTP delivery and reply-to on a non-production service. Review saved-but-unnotified records, access and retention.
+3. Protect and snapshot current DNS, especially MX and TXT. Verify apex and www, HTTPS, canonical redirects, caching, and any known legacy routes. Use Railway with the existing production services and approved build. Only remove staging indexing controls for the approved production build.
+4. After owner approval, change the intended web DNS records. Verify pages and submit a real pilot test using a team mailbox. Roll back to the prior Railway deploy and DNS records if the cutover fails.

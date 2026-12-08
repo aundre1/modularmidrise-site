@@ -1,38 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
-import SectionHead from '../components/SectionHead.astro';
-import PartnerList from '../components/PartnerList.astro';
-import InquiryForm from '../components/InquiryForm.astro';
-import Dim from '../components/Dim.astro';
-import { openPartnerRoles } from '../content/site';
+import NextStep from '../components/NextStep.astro';
+const roles=[
+  ['Fabricators','Prototype wall panels, facades, floors and wet areas against coordinated project details.'],
+  ['Automation integrators','Help scope material movement, fixtures, automated work and inspection around a measurable throughput target.'],
+  ['Engineering and field teams','Help validate design interfaces, connection access, erection sequence and field testing.'],
+];
 ---
-<Base title="Partners" description="Garrison Architects, Mike LaRue, AMSS and Arup, each with an honest status, and the partner roles still open." sheet="G-202" sheetName="Partners">
-  <section class="pagehead wrap">
-    <p class="sheetno">G-202 · Partners</p>
-    <h1>Named partners, each with an honest status.</h1>
-    <p class="lede">Engaged means working with us now. In discussion means talks are active. Nobody is shown as a partner without their consent.</p>
-  </section>
-  <section class="section"><div class="wrap"><PartnerList /></div></section>
-  <section class="section" aria-labelledby="open">
-    <div class="wrap">
-      <Dim label="Open roles" left="02" right="G-202" />
-      <SectionHead no="02" label="Open partner roles" title="Who we are looking for." id="open" />
-      <ul class="schedule roles">
-        {openPartnerRoles.map((r) => <li><h3>{r.role}</h3><p class="muted">{r.want}</p></li>)}
-      </ul>
-    </div>
-  </section>
-  <section class="section" aria-labelledby="pf">
-    <div class="wrap pform">
-      <SectionHead no="03" label="Propose a partnership" title="Tell us what you make or build." id="pf" />
-      <InquiryForm type="partner" />
-    </div>
-  </section>
+<Base title="Partners" description="Explore ways to collaborate on fabrication, automation, engineering and field validation.">
+  <header class="wrap inner-head"><h1>Help build the first bay.</h1><p class="lede">We’re looking for fabrication, automation and field partners with experience delivering repeatable multifamily assemblies.</p></header>
+  <div class="wrap"><div class="gate-strip role-grid">{roles.map(([title,text])=><article><h3>{title}</h3><p>{text}</p></article>)}</div>
+  <div class="content-block"><a class="section-link" href="/energy/">Explore energy system concepts</a></div>
+  <NextStep title="Propose a partnership." text="Tell us which assembly, production cell or field validation step you can support." href="/contact/?type=partner" button="Propose a partnership" /></div>
 </Base>
-<style>
-  .roles li { display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem; }
-  .roles h3 { font-size: var(--s-3); }
-  .roles p { margin: 0; }
-  .pform { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(2rem, 5vw, 4rem); }
-  @media (max-width: 860px) { .roles li, .pform { grid-template-columns: 1fr; } }
-</style>
+<style>.role-grid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:700px){.role-grid{grid-template-columns:1fr}}</style>

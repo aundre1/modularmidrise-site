@@ -2,31 +2,11 @@
 import Base from '../layouts/Base.astro';
 import { contact } from '../content/site';
 ---
-<Base title="Privacy" description="What this site collects, where it goes and how to have it deleted." sheet="G-902" sheetName="Privacy">
-  <section class="pagehead wrap">
-    <p class="sheetno">G-902 · Privacy</p>
-    <h1>Privacy</h1>
-    <p class="lede">Short version: we collect only what you type into the form, use it only to reply, and delete it when you ask.</p>
-  </section>
-  <section class="section">
-    <div class="wrap prose">
-      <h2>What we collect</h2>
-      <p>When you send the form: your name, email, organization, role, the inquiry type, any project details and your message. To stop abuse we also keep a one way hash of your network address (not the address itself) and your browser’s user agent string.</p>
-      <h2>Where it goes</h2>
-      <p>Your inquiry is stored in a database run for us on Railway, a US cloud hosting provider, and a copy is emailed to {contact.email} through Google Workspace. Nobody else receives it. We do not sell or share it, and we do not add you to a mailing list.</p>
-      <h2>Cookies and tracking</h2>
-      <p>This site sets no cookies and runs no advertising or tracking scripts. Fonts are served from this site, not from a third party.</p>
-      <h2>How long we keep it</h2>
-      <p>We keep inquiries while we are in conversation with you and for up to two years after, then delete them.</p>
-      <h2>Your choices</h2>
-      <p>To see, correct or delete what we hold about you, email <a href={`mailto:${contact.email}`}>{contact.email}</a>. We act within 30 days.</p>
-      <p class="muted">Modular Midrise LLC. Updated December 2026.</p>
-    </div>
-  </section>
+<Base title="Privacy" description="How Modular Midrise handles project and partnership inquiries.">
+  <header class="wrap inner-head"><h1>Inquiry privacy.</h1><p class="lede">We use the information you send to review your inquiry and reply.</p></header>
+  <div class="wrap">
+    <p>The inquiry form collects your name, work email, organization, role, message and inquiry category. Pilot inquiries can also include location, unit count and timing. Please leave confidential documents and sensitive personal information out of the form.</p>
+    <p>When live intake is enabled, submissions are stored for review and routed to the Modular Midrise team. Request metadata helps limit spam and preserve service availability. Preview environments may use test intake. Enter only sample details when the form identifies itself as a test.</p>
+    <p>To request correction or deletion of an inquiry, contact <a href={'mailto:'+contact.email}>{contact.email}</a>.</p>
+  </div>
 </Base>
-<style>
-  .prose { max-width: 46rem; }
-  .prose h2 { font-size: var(--s-4); margin: 2.5rem 0 0.75rem; }
-  .prose h2:first-child { margin-top: 0; }
-  .prose p { color: var(--paper-2); }
-</style>
