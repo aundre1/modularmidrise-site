@@ -5,6 +5,6 @@ export default defineConfig({
   site: 'https://www.modularmidrise.com',
   trailingSlash: 'ignore',
   build: { format: 'directory', inlineStylesheets: 'auto' },
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/contact/thanks') })],
   vite: { build: { sourcemap: false, chunkSizeWarningLimit: 800 } },
 });
