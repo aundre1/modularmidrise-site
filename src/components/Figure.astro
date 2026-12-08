@@ -1,0 +1,15 @@
+---
+// Responsive image. Concept images always carry the "Concept" label (D13).
+interface Props { src: string; alt: string; concept?: boolean; caption?: string; ratio?: string; eager?: boolean; sizes?: string; widths?: number[] }
+const { src, alt, concept = true, caption, ratio = '4 / 3', eager = false, sizes = '(min-width: 900px) 50vw, 100vw', widths = [640, 1024] } = Astro.props;
+const srcset = (ext: string) => widths.map((w) => `${src}-${w}.${ext} ${w}w`).join(', ');
+---
+<figure class="fig" style={`aspect-ratio:${ratio}`}>
+  <picture>
+    <source type="image/avif" srcset={srcset('avif')} sizes={sizes} />
+    <source type="image/webp" srcset={srcset('webp')} sizes={sizes} />
+    <img src={`${src}-${widths[widths.length - 1]}.webp`} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : 'auto'} />
+  </picture>
+  {concept && <span class="tag tag--concept">Concept</span>}
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

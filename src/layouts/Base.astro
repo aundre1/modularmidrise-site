@@ -1,0 +1,143 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { nav, footerNav, contact } from '../content/site';
+
+interface Props { title: string; description: string; sheet?: string; sheetName?: string; ogImage?: string }
+const { title, description, sheet = 'G-000', sheetName = 'Cover', ogImage = '/img/og.jpg' } = Astro.props;
+const fullTitle = title === 'Modular Midrise' ? 'Modular Midrise: the robotic kit of parts for mid rise housing' : `${title} | Modular Midrise`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const path = Astro.url.pathname;
+const year = 2026;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta name="theme-color" content="#060706" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Modular Midrise" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={new URL(ogImage, Astro.site).href} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'Organization', name: 'Modular Midrise', url: 'https://modularmidrise.com',
+    email: contact.email, telephone: contact.phone, logo: 'https://modularmidrise.com/favicon.svg',
+    parentOrganization: { '@type': 'Organization', name: 'AoRa Development' },
+  })} />
+  <slot name="head" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="hdr">
+    <div class="hdr__in wrap">
+      <a class="hdr__brand" href="/" aria-label="Modular Midrise home">
+        <Logo size={38} title={false} />
+        <span class="hdr__word">Modular Midrise</span>
+      </a>
+      <nav class="hdr__nav" aria-label="Main">
+        <ul>
+          {nav.map((n) => <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+        </ul>
+      </nav>
+      <a class="btn hdr__cta" href="/contact/?type=pilot">Discuss a pilot</a>
+      <details class="hdr__menu">
+        <summary aria-label="Menu"><span></span><span></span></summary>
+        <div class="hdr__sheet">
+          <ul>
+            {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+            {footerNav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          </ul>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main id="main"><slot /></main>
+
+  <footer class="ftr">
+    <div class="wrap">
+      <div class="ftr__top">
+        <div>
+          <Logo size={72} />
+          <p class="muted ftr__line">A robotic kit of parts factory for 5 to 20 story apartment buildings. An AoRa Development company.</p>
+        </div>
+        <nav aria-label="Footer">
+          <ul>
+            {[...nav, ...footerNav].map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          </ul>
+        </nav>
+        <div class="ftr__contact">
+          <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          <a href={contact.phoneHref}>{contact.phone}</a>
+          <span class="muted">Factory: {contact.location}</span>
+        </div>
+      </div>
+      <dl class="titleblock" aria-label="Sheet information">
+        <div><dt>Project</dt><dd>Modular Midrise</dd></div>
+        <div><dt>Sheet</dt><dd>{sheet}</dd></div>
+        <div><dt>Title</dt><dd>{sheetName}</dd></div>
+        <div><dt>Issued</dt><dd>Dec 2026</dd></div>
+        <div class="titleblock__note"><dt>Note</dt><dd>Figures are tagged Target, Company estimate or Source. Images marked Concept are illustrations, not built work.</dd></div>
+      </dl>
+      <p class="muted ftr__legal">© {year} Modular Midrise LLC. <a href="/privacy/">Privacy</a></p>
+    </div>
+  </footer>
+</body>
+</html>
+
+<style>
+  .hdr { position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--header-h); background: color-mix(in srgb, var(--stage) 82%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--rule-soft); }
+  .hdr__in { height: 100%; display: flex; align-items: center; gap: 2rem; }
+  .hdr__brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; color: var(--paper); }
+  .hdr__word { font-weight: 600; letter-spacing: -0.02em; font-size: 1.05rem; }
+  .hdr__nav { margin-left: auto; }
+  .hdr__nav ul { display: flex; gap: 1.75rem; list-style: none; margin: 0; padding: 0; }
+  .hdr__nav a { text-decoration: none; font-size: var(--s-1); color: var(--paper-2); padding-block: 0.4rem; border-bottom: 1px solid transparent; }
+  .hdr__nav a:hover, .hdr__nav a[aria-current='page'] { color: var(--paper); border-bottom-color: var(--lime); }
+  .hdr__cta { padding: 0.7rem 1rem; }
+  .hdr__menu { display: none; }
+  .hdr__menu summary { list-style: none; cursor: pointer; width: 2.75rem; height: 2.75rem; display: grid; place-content: center; gap: 6px; }
+  .hdr__menu summary::-webkit-details-marker { display: none; }
+  .hdr__menu summary span { width: 22px; height: 1.5px; background: var(--paper); display: block; transition: transform 200ms var(--ease); }
+  .hdr__menu[open] summary span:first-child { transform: translateY(3.75px) rotate(45deg); }
+  .hdr__menu[open] summary span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+  .hdr__sheet { position: fixed; top: var(--header-h); left: 0; right: 0; bottom: 0; background: var(--stage); padding: 1.5rem var(--gutter); overflow: auto; }
+  .hdr__sheet ul { list-style: none; margin: 0; padding: 0; }
+  .hdr__sheet a { display: block; padding: 0.9rem 0; border-bottom: 1px solid var(--rule-soft); font-size: var(--s-3); text-decoration: none; }
+  @media (max-width: 960px) {
+    .hdr__nav { display: none; }
+    .hdr__cta { margin-left: auto; }
+    .hdr__menu { display: block; }
+    .hdr__in { gap: 0.75rem; }
+  }
+  @media (max-width: 420px) { .hdr__word { display: none; } }
+
+  .ftr { border-top: 1px solid var(--rule); padding-block: 4rem 2rem; margin-top: 4rem; }
+  .ftr__top { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 2.5rem; }
+  .ftr__line { margin-top: 1rem; font-size: var(--s-1); max-width: 22rem; }
+  .ftr ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 1.5rem; }
+  .ftr li { margin-bottom: 0.55rem; }
+  .ftr nav a, .ftr__contact a { text-decoration: none; font-size: var(--s-1); }
+  .ftr__contact { display: grid; gap: 0.55rem; align-content: start; font-size: var(--s-1); }
+  .titleblock { margin: 3.5rem 0 1.25rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) 2.5fr; border: 1px solid var(--rule); }
+  .titleblock > div { padding: 0.75rem 0.9rem; border-right: 1px solid var(--rule); }
+  .titleblock > div:last-child { border-right: 0; }
+  .titleblock dt { font: 400 0.6875rem/1 var(--mono); color: var(--mute); margin-bottom: 0.4rem; }
+  .titleblock dd { margin: 0; font-size: var(--s-0); color: var(--paper-2); }
+  .ftr__legal { font-size: var(--s-0); }
+  @media (max-width: 860px) {
+    .ftr__top { grid-template-columns: 1fr; }
+    .titleblock { grid-template-columns: repeat(2, 1fr); }
+    .titleblock > div { border-bottom: 1px solid var(--rule); }
+    .titleblock__note { grid-column: 1 / -1; }
+  }
+</style>

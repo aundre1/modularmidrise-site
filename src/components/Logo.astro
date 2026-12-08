@@ -1,0 +1,29 @@
+---
+// Vector redraw of the existing round Modular Midrise mark, in lime on black (D12).
+interface Props { size?: number; title?: boolean }
+const { size = 40, title = true } = Astro.props;
+---
+<svg class="logo" width={size} height={size} viewBox="0 0 200 194" role={title ? 'img' : undefined} aria-hidden={title ? undefined : 'true'} aria-label={title ? 'Modular Midrise' : undefined}>
+  <g fill="none" stroke="var(--lime)">
+    <path d="M6 97 A94 94 0 0 1 194 97" stroke-width="7"/>
+    <path d="M16 97 A84 84 0 0 1 184 97" stroke-width="2.2"/>
+    <path d="M28 160 A94 94 0 0 0 172 160" stroke-width="7"/>
+    <path d="M41 160 A84 84 0 0 0 159 160" stroke-width="2.2"/>
+  </g>
+  <g fill="var(--lime)">
+    <path d="M75 35 L98 18 L98 70 L75 46 Z"/>
+    <path d="M102 18 L126 35 L126 46 L102 70 Z" fill="var(--paper)"/>
+    <path d="M85 76 L98 89 L98 106 L85 106 Z"/>
+    <path d="M102 89 L115 76 L115 106 L102 106 Z" fill="var(--paper)"/>
+    <path d="M51 59 L71 48 L71 106 L51 106 Z" opacity="0.92"/>
+    <path d="M129 48 L149 59 L149 106 L129 106 Z" fill="var(--paper)" opacity="0.92"/>
+    <rect x="0" y="103" width="48" height="3"/>
+    <rect x="152" y="103" width="48" height="3" fill="var(--paper)"/>
+  </g>
+  <g fill="var(--stage)">
+    <rect x="54" y="60" width="14" height="3"/><rect x="54" y="70" width="14" height="3"/><rect x="54" y="80" width="14" height="3"/><rect x="54" y="90" width="14" height="3"/>
+    <rect x="132" y="60" width="14" height="3"/><rect x="132" y="70" width="14" height="3"/><rect x="132" y="80" width="14" height="3"/><rect x="132" y="90" width="14" height="3"/>
+  </g>
+  <text x="100" y="136" text-anchor="middle" font-family="var(--font)" font-weight="700" font-size="30" letter-spacing="1" fill="var(--lime)">MODULAR</text>
+  <text x="100" y="153" text-anchor="middle" font-family="var(--font)" font-weight="600" font-size="13" letter-spacing="5" fill="var(--paper)">MIDRISE</text>
+</svg>

@@ -1,0 +1,12 @@
+---
+import type { Fact } from '../content/facts';
+interface Props { fact: Fact }
+const { fact } = Astro.props;
+---
+{fact.tag === 'Target' && <span class="tag tag--target" title={fact.note}>Target</span>}
+{fact.tag === 'Company estimate' && <span class="tag tag--estimate" title={fact.note}>Company estimate</span>}
+{fact.tag === 'Source' && fact.source && (
+  <a class="tag tag--source" href={fact.source.url} rel="noopener" target="_blank" title={`${fact.source.name}, ${fact.source.date}`}>
+    Source: {fact.source.name}, {fact.source.date}<span class="sr-only"> (opens in a new tab)</span>
+  </a>
+)}

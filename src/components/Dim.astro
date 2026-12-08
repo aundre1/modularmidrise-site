@@ -1,0 +1,10 @@
+---
+// Dimension line rule: ticks at both ends, a measure in the middle.
+interface Props { label: string; left?: string; right?: string }
+const { label, left = '', right = '' } = Astro.props;
+---
+<div class="dim" aria-hidden="true">
+  <span class="dim__line"></span>
+  <span class="dim__label">{left && <span class="muted">{left}  </span>}{label}{right && <span class="muted">  {right}</span>}</span>
+  <span class="dim__line"></span>
+</div>

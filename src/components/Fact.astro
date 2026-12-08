@@ -1,0 +1,17 @@
+---
+import { facts, type FactId } from '../content/facts';
+import Tag from './Tag.astro';
+interface Props { id: FactId; note?: boolean; size?: 'lg' | 'md' }
+const { id, note = false, size = 'lg' } = Astro.props;
+const fact = facts[id];
+---
+<div class:list={['fact', `fact--${size}`]}>
+  <span class="fact__value">{fact.value}</span>
+  <p class="fact__label">{fact.label}</p>
+  <div class="fact__meta"><Tag fact={fact} /></div>
+  {note && fact.note && <p class="fact__note muted">{fact.note}</p>}
+</div>
+<style>
+  .fact--md .fact__value { font-size: var(--s-5); }
+  .fact__note { font-size: var(--s-0); margin: 0; max-width: 24rem; }
+</style>
