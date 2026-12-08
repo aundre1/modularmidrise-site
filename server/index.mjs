@@ -4,7 +4,7 @@
 import express from 'express';
 import compression from 'compression';
 import { createHash } from 'node:crypto';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import pg from 'pg';
@@ -66,6 +66,7 @@ async function notify(row) {
   const now = Date.now();
   while (sent.length && now - sent[0] > 3600000) sent.shift();
   if (sent.length >= 40) {
+    console.warn(`email: hourly cap reached; inquiry ${row.id} saved, not emailed`);
     await pool?.query('UPDATE inquiries SET email_error = $2 WHERE id = $1', [row.id, 'hourly cap']).catch(() => {});
     return;
   }
@@ -156,7 +157,7 @@ app.use((req, res, next) => {
 app.get('/healthz', async (_req, res) => {
   let db = 'off';
   if (pool) { try { await pool.query('SELECT 1'); db = 'ok'; } catch { db = 'error'; } }
-  res.json({ ok: true, db, email: mailer ? 'configured' : 'not configured' });
+  res.json({ ok: true, db, email: mailer ? 'configured' : 'not configured', assistant: ASSISTANT_ON ? 'on' : 'off' });
 });
 
 const bodyLimit = '20kb';
@@ -196,6 +197,61 @@ app.post('/api/contact',
       return done(500, { ok: false, error: 'save_failed' });
     }
   });
+
+// ---------- "Ask the factory" assistant (D17). Off unless ANTHROPIC_API_KEY and ASSISTANT_ENABLED=1 are set. ----------
+const ASSISTANT_ON = process.env.ASSISTANT_ENABLED === '1' && !!process.env.ANTHROPIC_API_KEY;
+const ASSISTANT_MODEL = process.env.ASSISTANT_MODEL || 'claude-haiku-5-5';
+const ASSISTANT_MONTHLY_CAP = Number(process.env.ASSISTANT_MONTHLY_CAP || 2000); // requests per calendar month
+let factText = null;
+function assistantSystem() {
+  if (factText === null) {
+    try { factText = readFileSync(path.join(DIST, 'facts.json'), 'utf8'); } catch { factText = ''; }
+  }
+  return [
+    'You are "Ask the factory" on modularmidrise.com. Answer questions about Modular Midrise using ONLY the JSON fact register below.',
+    'Rules: answer in two to four plain sentences. Quote figures exactly as written and always give their tag (Target, Company estimate, or Source with its name).',
+    'Refuse, politely and briefly, anything about returns, IRR, valuation, raise size, terms, cap table, pro forma, or any figure or claim not in the register, and suggest the contact form at /contact/.',
+    'Never invent partners, sites, dates or numbers. Factory location is only "New York metro, site selection underway". Do not use em dashes.',
+    'FACT REGISTER (JSON):', factText,
+  ].join('\n');
+}
+async function assistantQuota() {
+  if (!pool) return false;
+  await pool.query('CREATE TABLE IF NOT EXISTS assistant_usage (month text PRIMARY KEY, requests integer NOT NULL DEFAULT 0)');
+  const month = new Date().toISOString().slice(0, 7);
+  const { rows } = await pool.query(
+    `INSERT INTO assistant_usage (month, requests) VALUES ($1, 1)
+     ON CONFLICT (month) DO UPDATE SET requests = assistant_usage.requests + 1 RETURNING requests`, [month]);
+  return rows[0].requests <= ASSISTANT_MONTHLY_CAP;
+}
+const askHits = new Map();
+app.post('/api/assistant', express.json({ limit: '4kb' }), async (req, res) => {
+  if (!ASSISTANT_ON) return res.status(404).json({ ok: false, error: 'not_found' });
+  const key = 'a:' + ipHash(req.ip || 'unknown');
+  const now = Date.now();
+  const recent = (askHits.get(key) || []).filter((t) => now - t < WINDOW_MS);
+  recent.push(now); askHits.set(key, recent);
+  if (askHits.size > 20000) askHits.clear();
+  if (recent.length > 10) return res.status(429).json({ ok: false, error: 'rate_limited' });
+  const question = clean(req.body?.question, 500);
+  if (question.length < 3) return res.status(400).json({ ok: false, error: 'invalid' });
+  try {
+    if (!(await assistantQuota())) return res.status(503).json({ ok: false, error: 'monthly_cap' });
+    const r = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({ model: ASSISTANT_MODEL, max_tokens: 300, system: assistantSystem(), messages: [{ role: 'user', content: question }] }),
+      signal: AbortSignal.timeout(20000),
+    });
+    if (!r.ok) { console.error(`assistant: upstream ${r.status}`); return res.status(502).json({ ok: false, error: 'upstream' }); }
+    const data = await r.json();
+    const answer = (data.content || []).filter((c) => c.type === 'text').map((c) => c.text).join('\n').replace(/\u2014/g, ',').slice(0, 2000);
+    return res.json({ ok: true, answer });
+  } catch (err) {
+    console.error(`assistant: failed (${err?.name || 'error'})`);
+    return res.status(502).json({ ok: false, error: 'upstream' });
+  }
+});
 
 app.all('/api/{*rest}', (_req, res) => res.status(404).json({ ok: false, error: 'not_found' }));
 

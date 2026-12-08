@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import InquiryForm from '../../components/InquiryForm.astro';
+import { contact } from '../../content/site';
+---
+<Base title="Contact" description="Request the investor brief, discuss a pilot, propose a partnership or reach the team." sheet="G-901" sheetName="Contact">
+  <section class="pagehead wrap">
+    <p class="sheetno">G-901 · Contact</p>
+    <h1>Talk to us.</h1>
+    <p class="lede">Investor brief, a pilot on your building, a partnership or press. One form; we reply personally.</p>
+  </section>
+  <section class="section">
+    <div class="wrap cgrid">
+      <InquiryForm />
+      <aside class="cside">
+        <dl>
+          <div><dt class="mono">Email</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
+          <div><dt class="mono">Phone</dt><dd><a href={contact.phoneHref}>{contact.phone}</a></dd></div>
+          <div><dt class="mono">Factory</dt><dd>{contact.location}</dd></div>
+          <div><dt class="mono">Company</dt><dd>Modular Midrise LLC, an AoRa Development company</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+</Base>
+<style>
+  .cgrid { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(2rem, 5vw, 5rem); }
+  .cside dl { margin: 0; display: grid; gap: 1.5rem; border-top: 1px solid var(--rule); padding-top: 1.5rem; }
+  .cside dt { color: var(--mute); margin-bottom: 0.35rem; }
+  .cside dd { margin: 0; }
+  @media (max-width: 860px) { .cgrid { grid-template-columns: 1fr; } }
+</style>

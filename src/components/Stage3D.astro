@@ -1,0 +1,20 @@
+---
+// A live 3D stage with a still poster underneath. The poster is the no JS, reduced motion and phone view (D19).
+interface Props { scene: 'hero' | 'xray' | 'line'; poster: string; alt: string; ratio?: string; class?: string; eager?: boolean }
+const { scene, poster, alt, ratio, class: cls, eager = false } = Astro.props;
+---
+<div class:list={['stage3d', cls]} data-stage={scene} style={ratio ? `aspect-ratio:${ratio}` : undefined}>
+  <picture>
+    <source type="image/avif" srcset={`${poster}-960.avif 960w, ${poster}-1600.avif 1600w`} sizes="100vw" />
+    <img class="poster" src={`${poster}-1600.webp`} srcset={`${poster}-960.webp 960w, ${poster}-1600.webp 1600w`} sizes="100vw" alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : 'auto'} />
+  </picture>
+  <span class="tag tag--concept stage3d__tag">Concept</span>
+  <button type="button" class="btn btn--ghost play3d" data-play hidden>Play live 3D</button>
+</div>
+<script>
+  import '../scripts/three/loader';
+</script>
+<style>
+  .stage3d__tag { position: absolute; left: 0.75rem; bottom: 0.75rem; z-index: 2; }
+  .play3d { right: 1rem; bottom: 1rem; background: rgba(6, 7, 6, 0.72); backdrop-filter: blur(6px); }
+</style>

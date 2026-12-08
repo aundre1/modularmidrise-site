@@ -1,0 +1,25 @@
+---
+import Figure from './Figure.astro';
+import { team } from '../content/site';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+---
+<ul class:list={['team', compact && 'team--compact']}>
+  {team.map((p) => (
+    <li class="team__card">
+      <Figure src={p.photo} alt={`Portrait of ${p.name}`} concept={false} ratio="1 / 1" widths={[480, 640]} sizes="(min-width: 900px) 22rem, 90vw" />
+      <h3 class="team__name">{p.name}</h3>
+      <p class="team__role mono">{p.role}</p>
+      {!compact && <p class="team__bio">{p.bio}</p>}
+    </li>
+  ))}
+</ul>
+<style>
+  .team { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2.5rem); }
+  .team__card :global(.fig) { filter: grayscale(1) contrast(1.05); border: 1px solid var(--rule); }
+  .team__name { font-size: var(--s-4); margin-top: 1.25rem; }
+  .team__role { color: var(--lime); margin: 0.6rem 0 0.9rem; line-height: 1.5; }
+  .team__bio { color: var(--paper-2); font-size: var(--s-1); }
+  .team--compact .team__name { font-size: var(--s-3); }
+  @media (max-width: 860px) { .team { grid-template-columns: 1fr; } .team__card { display: grid; grid-template-columns: 7rem 1fr; gap: 0 1.25rem; align-items: start; } .team__card :global(.fig) { grid-row: span 3; } .team__name { margin-top: 0; } }
+</style>

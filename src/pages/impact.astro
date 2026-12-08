@@ -1,0 +1,129 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Fact from '../components/Fact.astro';
+import Dim from '../components/Dim.astro';
+import Status from '../components/Status.astro';
+import Figure from '../components/Figure.astro';
+import Doors from '../components/Doors.astro';
+import { partners, gates, contact } from '../content/site';
+---
+<Base title="Housing impact" description="The case for reviewers: housing impact, evidence and feasibility to scale, innovation, catalytic value, and the team. With a plain list of what is not yet built." sheet="G-001" sheetName="Impact">
+  <section class="pagehead wrap">
+    <p class="sheetno">G-001 · Impact</p>
+    <h1>More homes, sooner, for less, built by a factory New York can own.</h1>
+    <p class="lede">Written for grant and prize reviewers. Five questions, answered with tagged figures, and a plain list of what is not yet built.</p>
+  </section>
+
+  <section class="section" aria-labelledby="i1">
+    <div class="wrap">
+      <Dim label="Housing impact" left="01" right="G-001" />
+      <SectionHead no="01" label="Housing impact" title="Mid rise apartments are where the shortage is, and where factories build least." id="i1" />
+      <div class="f3">
+        <Fact id="shortage" />
+        <Fact id="homesPerYear" />
+        <Fact id="homesFirstYears" />
+        <Fact id="hardCost" />
+        <Fact id="scheduleKit" />
+        <Fact id="aoraCenterHomes" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="i2">
+    <div class="wrap">
+      <Dim label="Evidence and feasibility to scale" left="02" right="G-002" />
+      <SectionHead no="02" label="Evidence and feasibility" title="Proven parts, a team that has set factory built structures in New York, and gates before scale." id="i2">
+        <p>Our robots are equipment already working in other plants. Our team has delivered factory built work in this city. We scale only through measured gates.</p>
+      </SectionHead>
+      <div class="f3">
+        <Fact id="prototypeHours" note />
+        <Fact id="beachModules" />
+        <Fact id="promiseHomes" />
+        <Fact id="layoutFaster" />
+        <Fact id="drywallDays" />
+        <Fact id="offsiteShare" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="i3">
+    <div class="wrap">
+      <Dim label="Innovation and advantage" left="03" right="A-101" />
+      <div class="two">
+        <SectionHead no="03" label="Innovation and advantage" title="Flat parts, four connections, robots on tables, programs written from the model." id="i3" />
+        <ul class="schedule bullets">
+          <li><h3>Flat pack, not boxes</h3><p>Panels on a slim floor steel frame ship dense, reach any height in our 5 to 20 story range, and avoid the duplicated walls and floors of volumetric boxes.</p></li>
+          <li><h3>Four standard connections</h3><p>Power and data, water, waste and sprinkler meet the next panel at a fixed height and offset, using listed products inspectors know.</p></li>
+          <li><h3>Model to machine</h3><p>AI turns the building model into robot programs and part kits, so a new building does not need new programming by hand.</p></li>
+          <li><h3>Finishing done flat</h3><p>Board, plaster and paint happen on tables in the plant, which takes most taping and painting off the site.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="i4">
+    <div class="wrap">
+      <Dim label="Catalytic value" left="04" right="G-001" />
+      <div class="two">
+        <SectionHead no="04" label="Catalytic value" title="A plant that sells to every developer, and factory jobs in the New York metro." id="i4">
+          <p>The plant is its own company. It sells to outside developers, because a plant that sells only to its parent fails. Location: {contact.location}.</p>
+        </SectionHead>
+        <div class="f2">
+          <Fact id="plantJobs" />
+          <Fact id="pipeline" note />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="i5">
+    <div class="wrap">
+      <Dim label="Team and execution" left="05" right="G-201" />
+      <SectionHead no="05" label="Team and execution" title="Named people, named partners, and a staged plan with exit tests." id="i5">
+        <p>Aundre Oldacre (Past Chair, NIBS Off Site Construction Council), James Garrison (Garrison Architects) and Mike LaRue (manufacturing and industrial engineering). <a href="/team/">Meet the team</a>.</p>
+      </SectionHead>
+      <ul class="schedule plist">
+        {partners.map((p) => <li><span>{p.name}</span><span class="muted">{p.role}</span><Status value={p.status} /></li>)}
+      </ul>
+      <ol class="schedule glist">
+        {gates.map((g, i) => <li><span class="mono">Gate {i + 1}</span><span>{g.name}</span><span class="muted">{g.when}</span><Status value={g.status} /></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section notyet" aria-labelledby="i6">
+    <div class="wrap">
+      <Dim label="Stated plainly" left="06" right="G-001" />
+      <div class="two">
+        <SectionHead no="06" label="What is not yet built" title="What does not exist yet." id="i6">
+          <p>Reviewers should know exactly where we stand.</p>
+        </SectionHead>
+        <ul class="schedule bullets">
+          <li><p>No factory is built or leased yet. Site selection is underway in the New York metro.</p></li>
+          <li><p>No robots are installed. The first measured test is the mock up apartment bay.</p></li>
+          <li><p>The four connection standard is being defined and has not been reviewed by code officials.</p></li>
+          <li><p>Partners are engaged or in discussion, not under contract.</p></li>
+          <li><p>The AoRa Development pipeline is planned demand, not contracted, and is not proof that the product works.</p></li>
+          <li><p>All images marked Concept are illustrations.</p></li>
+        </ul>
+      </div>
+      <Figure src="/img/concept-building-night" alt="A twelve story apartment building lit at night on a city street." ratio="21 / 9" />
+    </div>
+  </section>
+  <Doors />
+</Base>
+<style>
+  .f3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem 2rem; }
+  .f2 { display: grid; gap: 2.5rem; }
+  .two { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .bullets h3 { font-size: var(--s-3); margin-bottom: 0.5rem; }
+  .bullets p { margin: 0; color: var(--paper-2); }
+  .plist li, .glist li { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 1rem; align-items: baseline; padding-block: 1rem !important; }
+  .glist { margin-top: 2.5rem; }
+  .glist li { grid-template-columns: 5rem 1fr 1fr auto; }
+  .glist .mono { color: var(--lime); }
+  .notyet :global(.fig) { margin-top: 4rem; }
+  @media (max-width: 900px) { .f3 { grid-template-columns: 1fr 1fr; } .two { grid-template-columns: 1fr; } .plist li, .glist li { grid-template-columns: 1fr auto; } .plist .muted, .glist .muted { grid-column: 1 / -1; grid-row: 2; } }
+  @media (max-width: 560px) { .f3 { grid-template-columns: 1fr; } }
+</style>

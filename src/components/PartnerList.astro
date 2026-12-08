@@ -1,0 +1,21 @@
+---
+import Status from './Status.astro';
+import { partners } from '../content/site';
+---
+<ul class="schedule partners">
+  {partners.map((p) => (
+    <li class="partners__row">
+      <h3 class="partners__name">{p.name}</h3>
+      <p class="partners__role mono">{p.role}</p>
+      <p class="partners__detail">{p.detail}</p>
+      <Status value={p.status} />
+    </li>
+  ))}
+</ul>
+<style>
+  .partners__row { display: grid; grid-template-columns: 1.1fr 1fr 2fr auto; gap: 1.5rem; align-items: baseline; }
+  .partners__name { font-size: var(--s-3); }
+  .partners__role { color: var(--mute); margin: 0; }
+  .partners__detail { color: var(--paper-2); font-size: var(--s-1); margin: 0; }
+  @media (max-width: 860px) { .partners__row { grid-template-columns: 1fr auto; gap: 0.5rem 1rem; } .partners__role, .partners__detail { grid-column: 1 / -1; } .partners__row :global(.status) { grid-row: 1; grid-column: 2; } }
+</style>

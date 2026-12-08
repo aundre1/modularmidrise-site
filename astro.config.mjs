@@ -6,5 +6,5 @@ export default defineConfig({
   trailingSlash: 'ignore',
   build: { format: 'directory', inlineStylesheets: 'auto' },
   integrations: [sitemap()],
-  vite: { build: { sourcemap: false } },
+  vite: { build: { sourcemap: false, chunkSizeWarningLimit: 800 } },
 });

@@ -1,0 +1,65 @@
+---
+import Stage3D from './Stage3D.astro';
+import Status from './Status.astro';
+import { stations } from '../content/site';
+---
+<div class="wtl" data-scene-root>
+  <Stage3D scene="line" poster="/img/poster-line" alt="An isometric robotic factory floor: kitting spine, wall panel line, facade line, vision QA arches, pod cell and trucks loading by floor." ratio="16 / 9" class="wtl__stage" />
+  <div class="wtl__body">
+    <div class="wtl__stations" role="group" aria-label="Factory stations in flow order">
+      {stations.map((s, i) => (
+        <button type="button" class="wtl__btn" data-station={s.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+          <span class="mono">{String(i + 1).padStart(2, '0')}</span> {s.name}
+        </button>
+      ))}
+    </div>
+    <div class="wtl__panel" aria-live="polite">
+      {stations.map((s, i) => (
+        <article class="wtl__card" data-station-card={s.id} hidden={i !== 0}>
+          <p class="mono muted">{s.line}</p>
+          <h3>{s.name}</h3>
+          <p>{s.does}</p>
+          <dl class="wtl__meta">
+            <div><dt class="mono">Maturity</dt><dd><Status value={s.maturity} /></dd></div>
+            <div><dt class="mono">Our phase</dt><dd>{s.phase}</dd></div>
+          </dl>
+        </article>
+      ))}
+    </div>
+  </div>
+  <noscript><style>.wtl__card { display: block !important; } .wtl__stations { display: none; }</style></noscript>
+</div>
+<script>
+  const root = document.querySelector<HTMLElement>('.wtl');
+  if (root) {
+    const btns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-station]'));
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-station-card]'));
+    let current: string | null = btns[0]?.dataset.station ?? null;
+    const select = (id: string | null, fromScene = false) => {
+      current = id;
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.station === id)));
+      const show = id ?? btns[0]?.dataset.station;
+      cards.forEach((c) => (c.hidden = c.dataset.stationCard !== show));
+      root.dispatchEvent(new CustomEvent('station', { detail: id }));
+      if (fromScene && id) btns.find((b) => b.dataset.station === id)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    };
+    btns.forEach((b) => b.addEventListener('click', () => select(current === b.dataset.station ? null : b.dataset.station!)));
+    root.addEventListener('station-pick', (e) => select((e as CustomEvent<string | null>).detail, true));
+  }
+</script>
+<style>
+  .wtl :global(.wtl__stage) { border: 1px solid var(--rule); }
+  .wtl__body { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(1.5rem, 4vw, 3rem); margin-top: 1.5rem; }
+  .wtl__stations { display: grid; gap: 0.4rem; align-content: start; }
+  .wtl__btn { text-align: left; background: transparent; color: var(--paper-2); border: 1px solid var(--rule-soft); border-radius: 2px; padding: 0.7rem 0.9rem; font: inherit; font-size: var(--s-1); cursor: pointer; display: flex; gap: 0.75rem; align-items: baseline; min-height: 2.75rem; }
+  .wtl__btn:hover { color: var(--paper); border-color: var(--rule); }
+  .wtl__btn[aria-pressed='true'] { color: var(--lime); border-color: var(--lime); }
+  .wtl__btn .mono { color: var(--mute); }
+  .wtl__card { border: 1px solid var(--rule); padding: clamp(1.25rem, 3vw, 2rem); background: var(--raised); }
+  .wtl__card h3 { margin: 0.5rem 0 1rem; }
+  .wtl__card p { color: var(--paper-2); }
+  .wtl__meta { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0 0; border-top: 1px solid var(--rule); padding-top: 1rem; }
+  .wtl__meta dt { color: var(--mute); margin-bottom: 0.4rem; }
+  .wtl__meta dd { margin: 0; }
+  @media (max-width: 860px) { .wtl__body { grid-template-columns: 1fr; } .wtl__panel { order: -1; } }
+</style>

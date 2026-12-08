@@ -1,0 +1,101 @@
+---
+// One inquiry form. Type is preselected from ?type= (pilot, investor, partner, press).
+// Posts to /api/contact on the same Railway service (D29). Works without JavaScript: the server redirects to /contact/thanks/.
+import { contact } from '../content/site';
+interface Props { type?: 'investor' | 'pilot' | 'partner' | 'press' | 'other'; heading?: string }
+const { type = 'pilot', heading } = Astro.props;
+const types = [
+  { v: 'investor', label: 'Request the investor brief' },
+  { v: 'pilot', label: 'Discuss a pilot' },
+  { v: 'partner', label: 'Propose a partnership' },
+  { v: 'press', label: 'Press' },
+  { v: 'other', label: 'Something else' },
+];
+---
+<form class="inq" action="/api/contact" method="post" data-inq novalidate>
+  {heading && <h2 class="inq__h">{heading}</h2>}
+  <div class="inq__status" role="status" aria-live="polite" data-status hidden></div>
+  <fieldset class="inq__types">
+    <legend class="mono">What is this about?</legend>
+    {types.map((t) => (
+      <label class="inq__type"><input type="radio" name="type" value={t.v} checked={t.v === type} /> <span>{t.label}</span></label>
+    ))}
+  </fieldset>
+  <div class="inq__grid">
+    <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required maxlength="120" /><p class="inq__err" data-err="name"></p></div>
+    <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200" /><p class="inq__err" data-err="email"></p></div>
+    <div class="field"><label for="f-org">Organization</label><input id="f-org" name="organization" autocomplete="organization" maxlength="200" /></div>
+    <div class="field"><label for="f-role">Role</label><input id="f-role" name="role" autocomplete="organization-title" maxlength="120" /></div>
+    <div class="field inq__pilot"><label for="f-loc">Project location</label><input id="f-loc" name="location" maxlength="200" /></div>
+    <div class="field inq__pilot inq__pair">
+      <div><label for="f-units">Homes</label><input id="f-units" name="units" inputmode="numeric" maxlength="40" /></div>
+      <div><label for="f-timing">Timing</label><input id="f-timing" name="timing" placeholder="e.g. start 2028" maxlength="120" /></div>
+    </div>
+    <div class="field inq__wide"><label for="f-msg">Message</label><textarea id="f-msg" name="message" maxlength="4000"></textarea></div>
+    <div class="inq__hp" aria-hidden="true"><label for="f-site">Leave this empty</label><input id="f-site" name="company_site" tabindex="-1" autocomplete="off" /></div>
+  </div>
+  <div class="inq__foot">
+    <button class="btn" type="submit" data-submit>Send</button>
+    <p class="muted inq__privacy">We use your details only to reply. See <a href="/privacy/">Privacy</a>. Or email <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+  </div>
+</form>
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-inq]');
+  if (form) {
+    const params = new URLSearchParams(location.search);
+    const want = params.get('type');
+    if (want) form.querySelector<HTMLInputElement>(`input[name="type"][value="${CSS.escape(want)}"]`)?.click();
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const syncPilot = () => form.classList.toggle('is-pilot', (form.elements.namedItem('type') as RadioNodeList).value === 'pilot');
+    form.addEventListener('change', syncPilot); syncPilot();
+    if (params.get('error')) { status.hidden = false; status.textContent = params.get('error') === 'rate_limited' ? 'Too many messages from this connection. Please try again in a few minutes or email us.' : 'Please check your name and email and try again.'; }
+    const setErr = (name: string, msg: string) => {
+      const p = form.querySelector<HTMLElement>(`[data-err="${name}"]`); const input = form.elements.namedItem(name) as HTMLInputElement;
+      if (p) p.textContent = msg; input?.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      if (msg) input?.setAttribute('aria-describedby', `err-${name}`); if (p) p.id = `err-${name}`;
+    };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+      let bad = false;
+      setErr('name', ''); setErr('email', '');
+      if ((data.name || '').trim().length < 2) { setErr('name', 'Please enter your name.'); bad = true; }
+      if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test((data.email || '').trim())) { setErr('email', 'Please enter a valid email address.'); bad = true; }
+      if (bad) { (form.querySelector('[aria-invalid="true"]') as HTMLElement | null)?.focus(); return; }
+      const btn = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+      btn.disabled = true; btn.textContent = 'Sending';
+      try {
+        const res = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
+        const json = await res.json().catch(() => ({}));
+        if (res.ok && json.ok) { location.assign('/contact/thanks/'); return; }
+        status.hidden = false;
+        status.textContent = res.status === 429 ? 'Too many messages from this connection. Please try again in a few minutes or email us.' : 'Something went wrong. Please try again or email us directly.';
+        if (json.fields) Object.entries(json.fields as Record<string, string>).forEach(([k, v]) => setErr(k, v));
+      } catch {
+        status.hidden = false; status.textContent = 'Could not reach the server. Please try again or email us directly.';
+      }
+      btn.disabled = false; btn.textContent = 'Send';
+    });
+  }
+</script>
+<style>
+  .inq { display: grid; gap: 1.75rem; }
+  .inq__h { font-size: var(--s-5); }
+  .inq__status { border: 1px solid var(--amber); color: var(--amber); padding: 0.9rem 1rem; }
+  .inq__types { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .inq__types legend { color: var(--mute); margin-bottom: 0.75rem; padding: 0; }
+  .inq__type { display: inline-flex; align-items: center; gap: 0.5rem; border: 1px solid var(--rule); padding: 0.6rem 0.85rem; cursor: pointer; font-size: var(--s-1); min-height: 2.75rem; }
+  .inq__type:has(input:checked) { border-color: var(--lime); color: var(--lime); }
+  .inq__type input { accent-color: var(--lime); }
+  .inq__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .inq__wide { grid-column: 1 / -1; }
+  .inq__pilot { display: none; }
+  :global(html:not(.js)) .inq__pilot, .inq.is-pilot .inq__pilot { display: grid; }
+  .inq__pair { grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .inq__pair > div { display: grid; gap: 0.45rem; }
+  .inq__err { color: var(--amber); font-size: var(--s-0); margin: 0; min-height: 0; }
+  .inq__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .inq__foot { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; }
+  .inq__privacy { font-size: var(--s-0); margin: 0; }
+  @media (max-width: 700px) { .inq__grid { grid-template-columns: 1fr; } }
+</style>

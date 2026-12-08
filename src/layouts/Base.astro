@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
+import AskFactory from '../components/AskFactory.astro';
 import { nav, footerNav, contact } from '../content/site';
 
 interface Props { title: string; description: string; sheet?: string; sheetName?: string; ogImage?: string }
@@ -15,6 +16,7 @@ const year = 2026;
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script is:inline>document.documentElement.classList.add('js')</script>
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
@@ -91,6 +93,7 @@ const year = 2026;
       <p class="muted ftr__legal">© {year} Modular Midrise LLC. <a href="/privacy/">Privacy</a></p>
     </div>
   </footer>
+  <AskFactory />
 </body>
 </html>
 

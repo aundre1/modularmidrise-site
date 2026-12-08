@@ -1,0 +1,48 @@
+---
+// "Ask the factory" (D17). Rendered only when PUBLIC_ASSISTANT_ENABLED=1 at build time; answers from the fact register only.
+const enabled = import.meta.env.PUBLIC_ASSISTANT_ENABLED === '1';
+---
+{enabled && (
+  <details class="ask">
+    <summary class="btn btn--ghost">Ask the factory</summary>
+    <div class="ask__panel">
+      <p class="mono muted">Answers come only from the facts on this site. No financial terms.</p>
+      <div class="ask__log" aria-live="polite" data-ask-log></div>
+      <form class="ask__form" data-ask>
+        <label class="sr-only" for="ask-q">Your question</label>
+        <input id="ask-q" name="q" maxlength="500" placeholder="How much of the building is finished in the factory?" required />
+        <button class="btn" type="submit">Ask</button>
+      </form>
+    </div>
+  </details>
+)}
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-ask]');
+  const log = document.querySelector<HTMLElement>('[data-ask-log]');
+  if (form && log) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = form.querySelector('input')!;
+      const q = input.value.trim(); if (!q) return;
+      const qa = document.createElement('div'); qa.className = 'ask__q'; qa.textContent = q; log.append(qa);
+      const a = document.createElement('div'); a.className = 'ask__a'; a.textContent = 'Thinking'; log.append(a);
+      input.value = '';
+      try {
+        const r = await fetch('/api/assistant', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ question: q }) });
+        const j = await r.json();
+        a.textContent = j.ok ? j.answer : 'The assistant is unavailable right now. Please use the contact form.';
+      } catch { a.textContent = 'The assistant is unavailable right now. Please use the contact form.'; }
+    });
+  }
+</script>
+<style>
+  .ask { position: fixed; right: 1rem; bottom: 1rem; z-index: 60; }
+  .ask summary { list-style: none; background: rgba(6, 7, 6, 0.85); backdrop-filter: blur(8px); }
+  .ask summary::-webkit-details-marker { display: none; }
+  .ask__panel { position: absolute; right: 0; bottom: 3.75rem; width: min(26rem, calc(100vw - 2rem)); background: var(--raised); border: 1px solid var(--rule); padding: 1rem; display: grid; gap: 0.75rem; }
+  .ask__log { max-height: 18rem; overflow: auto; display: grid; gap: 0.5rem; font-size: var(--s-1); }
+  .ask__q { color: var(--lime); }
+  .ask__a { color: var(--paper-2); }
+  .ask__form { display: flex; gap: 0.5rem; }
+  .ask__form input { flex: 1; font: inherit; color: var(--paper); background: var(--stage); border: 1px solid var(--rule); padding: 0.6rem; }
+</style>
