@@ -60,8 +60,16 @@ const mailer = process.env.SMTP_USER && process.env.SMTP_PASS
   : null;
 if (!mailer) console.warn('email: not configured (SMTP_USER or SMTP_PASS missing); inquiries are saved only');
 
+const sent = []; // global send cap: at most 40 notification emails per hour
 async function notify(row) {
   if (!mailer) return;
+  const now = Date.now();
+  while (sent.length && now - sent[0] > 3600000) sent.shift();
+  if (sent.length >= 40) {
+    await pool?.query('UPDATE inquiries SET email_error = $2 WHERE id = $1', [row.id, 'hourly cap']).catch(() => {});
+    return;
+  }
+  sent.push(now);
   const lines = [
     `Type: ${row.type}`, `Name: ${row.name}`, `Email: ${row.email}`,
     row.org && `Organization: ${row.org}`, row.role && `Role: ${row.role}`,
@@ -97,6 +105,7 @@ function rateLimited(key) {
   recent.push(now);
   hits.set(key, recent);
   if (hits.size > 5000) for (const [k, v] of hits) if (!v.some((t) => now - t < WINDOW_MS)) hits.delete(k);
+  if (hits.size > 20000) hits.clear(); // hard cap under a flood of distinct addresses
   return recent.length > MAX_PER_WINDOW;
 }
 
@@ -127,7 +136,7 @@ function validate(body) {
 // ---------- app ----------
 const app = express();
 app.disable('x-powered-by');
-app.set('trust proxy', true);
+app.set('trust proxy', 1); // Railway's edge is the single proxy hop; never trust client supplied hops
 app.use(compression());
 
 app.use((req, res, next) => {
