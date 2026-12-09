@@ -1,7 +1,6 @@
 ---
-import Base from '../../layouts/Base.astro';
-const review = import.meta.env.PUBLIC_STAGING === '1';
+import V3 from '../../layouts/V3.astro';
+import hdr from '../../v3/_header.html?raw';
+import ftr from '../../v3/_footer.html?raw';
 ---
-<Base title="Inquiry received" description="Your Modular Midrise inquiry has been recorded.">
-  <section class="wrap inner-head"><h1>{review?'Test inquiry recorded.':'Inquiry received.'}</h1><p class="lede">{review?'No email was sent.':'We’ll review your message and follow up.'}</p><a class="btn" href="/">Back to home</a></section>
-</Base>
+<V3 title="Inquiry received" description="We will review your message and follow up."><Fragment set:html={hdr} /><main id="main"><section><div class="wrap hero stack" style="min-height: 50vh; justify-content: center"><h1 class="h1">Inquiry received.</h1><p class="lead">We will review your message and follow up.</p><a class="btn btn-p" style="align-self: flex-start" href="/">Back to home</a></div></section></main><Fragment set:html={ftr} /></V3>

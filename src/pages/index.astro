@@ -1,36 +1,5 @@
 ---
-import Base from '../layouts/Base.astro';
-import Art from '../components/Art.astro';
-import Targets from '../components/Targets.astro';
-import NextStep from '../components/NextStep.astro';
-import { facts } from '../content/facts';
-import { views, gates } from '../content/public';
+import V3 from '../layouts/V3.astro';
+import body from '../v3/home.html?raw';
 ---
-<Base title="Modular Midrise" description="A factory finished kit of parts for multifamily construction. Explore the system and discuss a pilot.">
-  <section class="wrap hero">
-    <div class="hero-copy">
-      <p class="eyebrow">An AoRa Development initiative</p>
-      <h1>Build more of the building <em>before it reaches the site.</em></h1>
-      <p>Modular Midrise is developing a factory finished kit of parts for multifamily construction.</p>
-      <div class="btn-row"><a class="btn" href="/contact/?type=pilot">Discuss a pilot</a><a class="btn btn--ghost" href="/system/">Explore the system</a></div>
-    </div>
-    <Art name={views[0].key} alt={views[0].alt} eager />
-  </section>
-  <section class="wrap target-band" aria-label="Operating targets"><Targets /></section>
-  <section class="wrap editorial">
-    <div><p class="eyebrow">The first demonstration</p><h2>Start with one apartment bay.</h2><p>Finish the bay, ship it and erect it. Measure what survives transport, what connects cleanly and how much work stays onsite.</p><a class="section-link" href="/roadmap/">See the pilot plan</a></div>
-    <Art name={views[1].key} alt={views[1].alt} />
-  </section>
-  <section class="wrap">
-    <div class="section-heading"><h2>One bay to a production line.</h2><a class="section-link" href="/roadmap/">View the roadmap</a></div>
-    <div class="gate-strip">{gates.map(g => <article><h3>{g.title}</h3><p>{g.evidence}</p></article>)}</div>
-  </section>
-  <section class="wrap projects-home">
-    <div class="section-heading"><h2>The first opportunities.</h2><a class="section-link" href="/projects/">Explore the projects</a></div>
-    <div class="split-cards">
-      <article><span class="status-label">Proposed lead project</span><h3><a href="/projects/#aora-center">AoRa Center</a></h3><p>{facts.aoraCenterHomes.value} planned homes in Mount Vernon. A candidate for the first priced floor package.</p></article>
-      <article><span class="status-label">Proposed factory site</span><h3><a href="/projects/#grasslands">Grasslands Campus</a></h3><p>Valhalla, New York. Site control and lease terms remain open.</p></article>
-    </div>
-  </section>
-  <div class="wrap"><NextStep /></div>
-</Base>
+<V3 title="Modular Midrise" description="A factory finished kit of parts for multifamily construction. Targets: 80% complete at delivery and 80% factorywide autonomy." home={true}><Fragment set:html={body} /></V3>

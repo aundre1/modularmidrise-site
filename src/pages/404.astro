@@ -1,6 +1,6 @@
 ---
-import Base from '../layouts/Base.astro';
+import V3 from '../layouts/V3.astro';
+import hdr from '../v3/_header.html?raw';
+import ftr from '../v3/_footer.html?raw';
 ---
-<Base title="Page unavailable" description="Return to the Modular Midrise home page.">
-  <section class="wrap inner-head"><h1>Page unavailable.</h1><p class="lede">The address may have changed.</p><a href="/" class="btn">Back to home</a></section>
-</Base>
+<V3 title="Page not found" description="That page does not exist. Start again from the home page."><Fragment set:html={hdr} /><main id="main"><section><div class="wrap hero stack" style="min-height: 50vh; justify-content: center"><h1 class="h1">Page not found.</h1><p class="lead">That page does not exist. Start again from the home page.</p><a class="btn btn-p" style="align-self: flex-start" href="/">Back to home</a></div></section></main><Fragment set:html={ftr} /></V3>

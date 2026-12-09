@@ -1,13 +1,5 @@
 ---
-import Base from '../layouts/Base.astro';
-import NextStep from '../components/NextStep.astro';
-import { facts } from '../content/facts';
+import V3 from '../layouts/V3.astro';
+import body from '../v3/projects.html?raw';
 ---
-<Base title="Proposed projects" description="AoRa Center in Mount Vernon and the proposed Grasslands factory site in Valhalla.">
-  <header class="wrap inner-head"><h1>Proposed projects.</h1><p class="lede">A candidate building for the first priced floor and a proposed location for manufacturing.</p></header>
-  <div class="wrap"><div class="split-cards">
-    <article id="aora-center"><span class="status-label">Proposed lead project</span><h2>AoRa Center</h2><p>Mount Vernon, New York</p><p>{facts.aoraCenterHomes.value} planned homes. The next step would be to select a representative floor and compare the installed kit with an equivalent conventional scope.</p></article>
-    <article id="grasslands"><span class="status-label">Proposed factory site</span><h2>Grasslands Campus</h2><p>Valhalla, New York</p><p>Site control and lease terms remain open. The first line will depend on site terms, equipment acceptance criteria and funded floor releases.</p></article>
-  </div><NextStep /></div>
-</Base>
-<style>.split-cards h2{font-size:var(--s-5);margin:.85rem 0}.split-cards p+p{margin-top:.8rem}</style>
+<V3 title="Projects" description="AoRa Center in Mount Vernon as proposed lead project, and two factory sites under evaluation." home={false}><Fragment set:html={body} /></V3>

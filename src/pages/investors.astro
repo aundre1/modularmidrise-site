@@ -1,10 +1,5 @@
 ---
-import Base from '../layouts/Base.astro';
-import Targets from '../components/Targets.astro';
-import NextStep from '../components/NextStep.astro';
+import V3 from '../layouts/V3.astro';
+import body from '../v3/investors.html?raw';
 ---
-<Base title="Investors" description="Review the Modular Midrise validation milestones and request private investor information.">
-  <header class="wrap inner-head"><h1>Invest in measured progress.</h1><p class="lede">The plan advances from an inspected bay to a priced floor, a qualified first line, and expansion supported by committed demand.</p></header>
-  <div class="wrap"><Targets /><section class="content-block"><h2>What the pilot must answer.</h2><p>We’ll compare accepted output, labor after transport and installation, and installed cost against an equivalent conventional scope.</p><a class="section-link" href="/roadmap/">Review the validation milestones</a></section>
-  <NextStep title="Request investor information." text="Introduce your organization and investment focus. We’ll review your request and follow up directly." href="/contact/?type=investor" button="Request investor information" /></div>
-</Base>
+<V3 title="Investors" description="Pipeline first, factory second. The operating plan, milestone gates and phased investment logic." home={false}><Fragment set:html={body} /></V3>

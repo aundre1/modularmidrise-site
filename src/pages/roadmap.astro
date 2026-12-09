@@ -1,12 +1,5 @@
 ---
-import Base from '../layouts/Base.astro';
-import Art from '../components/Art.astro';
-import NextStep from '../components/NextStep.astro';
-import { gates, views } from '../content/public';
+import V3 from '../layouts/V3.astro';
+import body from '../v3/roadmap.html?raw';
 ---
-<Base title="Pilot roadmap" description="From a tested apartment bay to a priced floor, first line and expansion on committed demand.">
-  <header class="wrap inner-head"><h1>Prove the bay. Price the floor.</h1><p class="lede">Each phase advances on evidence from the previous one.</p></header>
-  <div class="wrap editorial roadmap"><div>{gates.map(g=><article class="milestone"><span class="status-label">Planned</span><h2>{g.title}</h2><p>{g.detail}</p><p><strong>Evidence to advance</strong><br />{g.evidence}</p></article>)}</div><Art name="bay" alt={views[1].alt} /></div>
-  <div class="wrap"><NextStep /></div>
-</Base>
-<style>.roadmap{align-items:start;padding-top:0}.milestone{border-top:1px solid var(--rule);padding:1.2rem 0}.milestone h2{font-size:var(--s-4);margin-top:.65rem}.milestone p{margin:.65rem 0!important}.milestone strong{color:var(--paper)}</style>
+<V3 title="Roadmap" description="Four evidence gates from a bay demonstration to a second production line." home={false}><Fragment set:html={body} /></V3>

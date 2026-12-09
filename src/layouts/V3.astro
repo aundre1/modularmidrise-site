@@ -1,0 +1,47 @@
+---
+import '@fontsource-variable/archivo';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '../styles/v3.css';
+import { contact } from '../content/site';
+interface Props { title: string; description: string; home?: boolean }
+const { title, description, home = false } = Astro.props;
+const fullTitle = title === 'Modular Midrise' ? 'Modular Midrise: a factory finished kit of parts for multifamily housing' : `${title} | Modular Midrise`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta name="robots" content={import.meta.env.PUBLIC_STAGING === "1" ? "noindex, nofollow" : "index, follow"} />
+  <meta name="theme-color" content="#050605" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Modular Midrise" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={new URL('/img/v3/mountvernon.webp', Astro.site).href} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'Organization', name: 'Modular Midrise', url: 'https://www.modularmidrise.com',
+    email: contact.email, logo: 'https://www.modularmidrise.com/favicon.svg',
+  })} />
+</head>
+<body style="margin:0">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="mm" id="mm" data-theme="dark">
+    <script is:inline>try{var t=localStorage.getItem('mm-theme');if(t==='light'){document.getElementById('mm').setAttribute('data-theme','light');document.documentElement.style.background='#EEF7EA'}}catch(e){}</script>
+    <slot />
+    <div class="mcta"><a class="btn btn-p" href="/contact/?type=pilot">Discuss a pilot</a></div>
+  </div>
+  {home && <script is:inline src="/v3/kit.min.js" defer></script>}
+  <script is:inline src="/v3/site.js" defer></script>
+</body>
+</html>

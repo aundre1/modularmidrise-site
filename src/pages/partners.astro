@@ -1,16 +1,5 @@
 ---
-import Base from '../layouts/Base.astro';
-import NextStep from '../components/NextStep.astro';
-const roles=[
-  ['Fabricators','Prototype wall panels, facades, floors and wet areas against coordinated project details.'],
-  ['Automation integrators','Help scope material movement, fixtures, automated work and inspection around a measurable throughput target.'],
-  ['Engineering and field teams','Help validate design interfaces, connection access, erection sequence and field testing.'],
-];
+import V3 from '../layouts/V3.astro';
+import body from '../v3/partners.html?raw';
 ---
-<Base title="Partners" description="Explore ways to collaborate on fabrication, automation, engineering and field validation.">
-  <header class="wrap inner-head"><h1>Help build the first bay.</h1><p class="lede">We’re looking for fabrication, automation and field partners with experience delivering repeatable multifamily assemblies.</p></header>
-  <div class="wrap"><div class="gate-strip role-grid">{roles.map(([title,text])=><article><h3>{title}</h3><p>{text}</p></article>)}</div>
-  <div class="content-block"><a class="section-link" href="/energy/">Explore energy system concepts</a></div>
-  <NextStep title="Propose a partnership." text="Tell us which assembly, production cell or field validation step you can support." href="/contact/?type=partner" button="Propose a partnership" /></div>
-</Base>
-<style>.role-grid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:700px){.role-grid{grid-template-columns:1fr}}</style>
+<V3 title="Partners" description="Collaboration scopes for fabricators, integrators and technology partners." home={false}><Fragment set:html={body} /></V3>

@@ -1,12 +1,5 @@
 ---
-import Base from '../layouts/Base.astro';
-import Art from '../components/Art.astro';
-import NextStep from '../components/NextStep.astro';
-import { energy } from '../content/public';
+import V3 from '../layouts/V3.astro';
+import body from '../v3/energy.html?raw';
 ---
-<Base title="Energy concepts" description="Explore solar and battery storage, ground source heating and cooling, and wastewater heat recovery concepts.">
-  <header class="wrap inner-head"><h1>Energy systems to evaluate.</h1><p class="lede">Cutaways show candidate configurations. Each project determines which systems fit its site, loads and operating plan.</p></header>
-  {energy.map((item,i)=><section class="wrap editorial energy-row"><div><h2>{item.title}</h2><p>{item.detail}</p></div><Art name={item.key} alt={item.alt} eager={i===0} /></section>)}
-  <div class="wrap"><NextStep /></div>
-</Base>
-<style>.energy-row{padding-block:1.7rem 3rem;border-bottom:1px solid var(--rule-soft)}.energy-row h2{font-size:var(--s-5)}</style>
+<V3 title="Energy" description="Conceptual building energy systems evaluated project by project." home={false}><Fragment set:html={body} /></V3>

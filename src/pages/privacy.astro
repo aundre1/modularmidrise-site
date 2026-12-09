@@ -1,12 +1,5 @@
 ---
-import Base from '../layouts/Base.astro';
-import { contact } from '../content/site';
+import V3 from '../layouts/V3.astro';
+import body from '../v3/privacy.html?raw';
 ---
-<Base title="Privacy" description="How Modular Midrise handles project and partnership inquiries.">
-  <header class="wrap inner-head"><h1>Inquiry privacy.</h1><p class="lede">We use the information you send to review your inquiry and reply.</p></header>
-  <div class="wrap">
-    <p>The inquiry form collects your name, work email, organization, role, message and inquiry category. Pilot inquiries can also include location, unit count and timing. Please leave confidential documents and sensitive personal information out of the form.</p>
-    <p>When live intake is enabled, submissions are stored for review and routed to the Modular Midrise team. Request metadata helps limit spam and preserve service availability. Preview environments may use test intake. Enter only sample details when the form identifies itself as a test.</p>
-    <p>To request correction or deletion of an inquiry, contact <a href={'mailto:'+contact.email}>{contact.email}</a>.</p>
-  </div>
-</Base>
+<V3 title="Privacy" description="How Modular Midrise handles project and partnership inquiries." home={false}><Fragment set:html={body} /></V3>
