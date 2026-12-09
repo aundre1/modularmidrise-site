@@ -20,7 +20,9 @@ const year = 2026;
   <link rel="canonical" href={canonical} />
   <meta name="robots" content={import.meta.env.PUBLIC_STAGING === "1" ? "noindex, nofollow" : "index, follow"} />
   <meta name="theme-color" content="#060706" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Modular Midrise" />
   <meta property="og:title" content={fullTitle} />
@@ -31,7 +33,7 @@ const year = 2026;
   <link rel="sitemap" href="/sitemap-index.xml" />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Organization', name: 'Modular Midrise', url: 'https://www.modularmidrise.com',
-    email: contact.email, telephone: contact.phone, logo: 'https://www.modularmidrise.com/favicon.svg',
+    email: contact.email, telephone: contact.phone, logo: 'https://www.modularmidrise.com/img/logo-full.png',
     parentOrganization: { '@type': 'Organization', name: 'AoRa Development' },
   })} />
   <slot name="head" />
