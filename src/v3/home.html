@@ -6,9 +6,10 @@
 <details class="mmenu"><summary aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary><div class="msheet"><a href="/system/">System</a><a href="/roadmap/">Roadmap</a><a href="/projects/">Projects</a><a href="/energy/">Energy</a><a href="/investors/">Investors</a><a href="/partners/">Partners</a><a href="/contact/">Contact</a></div></details></nav>
 </div></section><main id="main">
 
-<section class="slide x-hero" style="border-top: 0">
+<section class="slide x-hero" data-nav="Overview" style="border-top: 0">
 <img class="x-hero-img" src="/img/v3/factory.webp" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
 <div class="x-hero-shade" aria-hidden="true"></div>
+<canvas class="x-field" data-field aria-hidden="true"></canvas>
 <div class="wrap x-hero-in">
 <p class="x-mono rv">Robotic kit of parts factory &middot; New York</p>
 <h1 class="x-display rv">Housing, <span class="x-glow">manufactured.</span></h1>
@@ -25,7 +26,7 @@
 <a class="x-cue" href="#crisis" aria-label="Scroll to the next section"><span></span></a>
 </section>
 
-<section class="slide" id="crisis"><div class="wrap">
+<section class="slide x-deco-grid" id="crisis" data-nav="The problem"><img loading="lazy" decoding="async" class="slide-bg l t" src="/img/v3/dusk.webp" alt="" aria-hidden="true"><div class="wrap">
 <div class="x-split">
 <div class="x-sticky">
 <p class="x-mono rv">01 &middot; The problem</p>
@@ -42,7 +43,7 @@
 </div>
 </div></section>
 
-<section class="slide x-bleed"><img loading="lazy" decoding="async" class="x-bleed-img" src="/img/v3/robot.webp" alt="Concept rendering of a robot arm handling a facade panel"><div class="x-bleed-shade" aria-hidden="true"></div><div class="wrap">
+<section class="slide x-bleed" data-nav="The factory"><img loading="lazy" decoding="async" class="x-bleed-img" src="/img/v3/robot.webp" alt="Concept rendering of a robot arm handling a facade panel"><div class="x-bleed-shade" aria-hidden="true"></div><div class="wrap">
 <p class="x-mono rv">02 &middot; The factory</p>
 <h2 class="x-display x-display-s rv">Robots work best on a flat table. <span class="x-glow">So we build flat.</span></h2>
 <p class="x-lead rv">Earlier modular shipped finished boxes. Boxes ship air, need wide load permits, and stop automation at the moment a module closes. We make flat panels instead, so robots can reach every surface from framing through finish.</p>
@@ -54,7 +55,27 @@
 <p class="x-cap">Concept rendering</p>
 </div></section>
 
-<section class="slide x-kit" id="kit"><div class="wrap">
+<section class="slide x-line x-deco-grid" id="line" data-nav="Inside the line"><div class="wrap">
+<p class="x-mono rv">Inside the line</p>
+<h2 class="h2 rv" style="max-width: 24ch">Five cells. Raw material in one end, finished building parts out the other.</h2>
+<div class="x-line-track rv" data-line role="tablist" aria-label="Factory production cells">
+<div class="x-belt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<button type="button" role="tab" aria-selected="true" data-cell="0"><span class="x-mono">Cell 1</span><b>Framing</b></button>
+<button type="button" role="tab" aria-selected="false" data-cell="1"><span class="x-mono">Cell 2</span><b>Floors</b></button>
+<button type="button" role="tab" aria-selected="false" data-cell="2"><span class="x-mono">Cell 3</span><b>Facade</b></button>
+<button type="button" role="tab" aria-selected="false" data-cell="3"><span class="x-mono">Cell 4</span><b>MEP walls</b></button>
+<button type="button" role="tab" aria-selected="false" data-cell="4"><span class="x-mono">Cell 5</span><b>Wet rooms and QA</b></button>
+</div>
+<div class="x-cell rv" aria-live="polite" data-cell-detail>
+<div><span class="x-mono">Robots</span><p data-c="robots"></p></div>
+<div><span class="x-mono">Goes in</span><p data-c="in"></p></div>
+<div><span class="x-mono">Comes out</span><p data-c="out"></p></div>
+<div><span class="x-mono">People</span><p data-c="people"></p></div>
+</div>
+<p class="x-fine rv">Concept line layout for the first factory. Equipment selection is underway.</p>
+</div></section>
+
+<section class="slide x-kit x-deco-iso" id="kit" data-nav="Kit of parts"><div class="wrap">
 <div class="x-kit-grid">
 <div class="x-kit-stage">
 <div class="kitbox kit" data-sel="">
@@ -75,7 +96,7 @@
 </div>
 </div></section>
 
-<section class="slide" id="pencil"><img loading="lazy" decoding="async" class="slide-bg l" src="/img/v3/crane.webp" alt="" aria-hidden="true"><div class="wrap">
+<section class="slide" id="pencil" data-nav="Economics"><img loading="lazy" decoding="async" class="slide-bg l" src="/img/v3/crane.webp" alt="" aria-hidden="true"><div class="wrap">
 <p class="x-mono rv">04 &middot; The economics</p>
 <h2 class="h2 rv" style="max-width: 24ch">Projects die on cost and time. The kit attacks both at once.</h2>
 <div class="x-timeline rv" data-timeline>
@@ -91,7 +112,34 @@
 <a class="x-link rv" href="/investors/">Cost and schedule figures are in the investor brief &rarr;</a>
 </div></section>
 
-<section class="slide" id="roadmap"><div class="wrap">
+<section class="slide x-calc x-deco-contour" id="estimate" data-nav="Run your project"><div class="wrap">
+<div class="x-split">
+<div class="x-sticky">
+<p class="x-mono rv">Run your project</p>
+<h2 class="h2 rv">Will your project pencil faster?</h2>
+<p class="lead rv">Set the size of a building you are weighing. The estimate applies published offsite schedule benchmarks to a typical conventional schedule.</p>
+<p class="x-fine rv">Illustrative only, not a quote or a schedule. Benchmark: McKinsey and Company, Modular construction: From projects to products (2019), which reports 20 to 50 percent schedule acceleration.</p>
+</div>
+<form class="x-calc-box rv" data-calc onsubmit="return false">
+<label><span class="x-mono">Homes</span><output data-o="units">300</output><input type="range" name="units" min="50" max="1000" step="10" value="300" aria-label="Number of homes"></label>
+<label><span class="x-mono">Stories</span><output data-o="stories">12</output><input type="range" name="stories" min="5" max="20" step="1" value="12" aria-label="Number of stories"></label>
+<fieldset><legend class="x-mono">Market</legend>
+<label class="x-seg"><input type="radio" name="market" value="Westchester" checked><span>Westchester</span></label>
+<label class="x-seg"><input type="radio" name="market" value="New York City"><span>New York City</span></label>
+<label class="x-seg"><input type="radio" name="market" value="Within two hours"><span>Within two hours</span></label>
+</fieldset>
+<div class="x-calc-out">
+<div><span class="x-mono">Conventional build</span><b data-o="conv">28</b><small>months, typical</small></div>
+<div class="g"><span class="x-mono">With the kit</span><b data-o="kit">14 to 22</b><small>months, benchmark range</small></div>
+</div>
+<div class="x-calc-bar" aria-hidden="true"><i data-o="barconv"></i><i class="g" data-o="barkit"></i></div>
+<p class="x-calc-save">Up to <b data-o="save">14</b> fewer months of construction carry, and rent that starts sooner.</p>
+<a class="btn btn-p" data-o="cta" href="/contact/?type=pilot">Get a feasibility read for this project</a>
+</form>
+</div>
+</div></section>
+
+<section class="slide x-deco-iso" id="roadmap" data-nav="Roadmap"><img loading="lazy" decoding="async" class="slide-bg" src="/img/v3/cobot.webp" alt="" aria-hidden="true"><div class="wrap">
 <p class="x-mono rv">05 &middot; The path to production</p>
 <h2 class="h2 rv">Four gates. Capacity follows proof.</h2>
 <ol class="x-gates rv">
@@ -103,7 +151,7 @@
 <a class="x-link rv" href="/roadmap/">The full roadmap &rarr;</a>
 </div></section>
 
-<section class="slide x-project" id="projects"><div class="wrap">
+<section class="slide x-project x-deco-iso" id="projects" data-nav="Pipeline"><div class="wrap">
 <p class="x-mono rv">06 &middot; The pipeline</p>
 <figure class="x-plate rv"><a href="/projects/"><img loading="lazy" decoding="async" src="/img/v3/mountvernon.webp" alt="Concept rendering of AoRa Center at street level in Mount Vernon"></a>
 <figcaption><div><span class="x-mono">Lead project &middot; Mount Vernon, NY</span><h2 class="h2">AoRa Center</h2></div><p class="body">747 planned homes in a transit oriented, triple net zero development. The first candidate for a priced floor, and years of dedicated pipeline for the first line.</p></figcaption></figure>
@@ -114,7 +162,7 @@
 <p class="x-cap rv">Renderings are concepts.</p>
 </div></section>
 
-<section class="slide" id="team"><div class="wrap">
+<section class="slide x-deco-contour" id="team" data-nav="Team"><img loading="lazy" decoding="async" class="slide-bg l t" src="/img/v3/exploded.webp" alt="" aria-hidden="true"><div class="wrap">
 <p class="x-mono rv">07 &middot; The team</p>
 <h2 class="h2 rv">Built by people who have done modular in New York.</h2>
 <div class="x-team rv" data-team>
@@ -126,7 +174,7 @@
 <div class="x-partners rv"><span class="x-mono">Engaged</span><span>Garrison Architects</span><span>Arup</span><span>AMSS</span><span>AoRa Development</span></div>
 </div></section>
 
-<section class="slide x-doors-s" id="start"><img loading="lazy" decoding="async" class="slide-bg l t" src="/img/v3/factory.webp" alt="" aria-hidden="true"><div class="wrap">
+<section class="slide x-doors-s" id="start" data-nav="Get started"><img loading="lazy" decoding="async" class="slide-bg l t" src="/img/v3/factory.webp" alt="" aria-hidden="true"><div class="wrap">
 <h2 class="x-display x-display-s rv">More of the building, <span class="x-glow">done before it ships.</span></h2>
 <div class="x-doors rv">
 <a href="/investors/"><span class="x-mono">Investors</span><h3 class="h3">Request the investor brief</h3><p class="body">Cost, schedule and capital plan under NDA.</p><i aria-hidden="true">&rarr;</i></a>
