@@ -40,7 +40,7 @@ if(form){
  function cur(){var r=form.querySelector('input[name=type]:checked');return r?r.value:'pilot'}
  function refresh(){var t=cur();pilot.hidden=t!=='pilot';[].forEach.call(pilot.querySelectorAll('input,select'),function(x){x.disabled=t!=='pilot'});if(h1)h1.textContent=copy[t][0];if(lead)lead.textContent=copy[t][1]}
  var q=new URLSearchParams(location.search),ty=q.get('type');if(copy[ty]){var r=form.querySelector('input[name=type][value="'+ty+'"]');if(r)r.checked=true}
- if(q.get('units')&&q.get('stories')){var mg=form.querySelector('[name=message]');if(mg&&!mg.value)mg.value='Estimator: '+q.get('units')+' homes, '+q.get('stories')+' stories, '+(q.get('market')||'')+'. ';var un=form.querySelector('[name=units]');if(un&&!un.value&&un.tagName!=='SELECT')un.value=q.get('units')}
+ if(q.get('units')){var mg=form.querySelector('[name=message]');if(mg&&!mg.value)mg.value='From the estimator: '+q.get('units')+' homes'+(q.get('market')?', '+q.get('market'):'')+'. ';var un=form.querySelector('[name=units]');if(un&&!un.value&&un.tagName!=='SELECT')un.value=q.get('units')}
  if(q.has('error'))status.textContent=fail[q.get('error')]||fail.unavailable;
  form.addEventListener('change',function(e){if(e.target.name==='type')refresh()});refresh();
  id.value=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'';

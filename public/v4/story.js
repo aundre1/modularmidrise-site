@@ -64,15 +64,18 @@ if(track&&det){var cur=-1,auto=null;
  track.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){stop();var n=(cur+(e.key==='ArrowRight'?1:4))%5;pick(n);track.querySelector('[data-cell="'+n+'"]').focus()}});
  if(!reduce&&'IntersectionObserver' in window){new IntersectionObserver(function(es){if(es[0].isIntersecting&&!auto&&cur===0){auto=setInterval(function(){pick((cur+1)%5)},3200)}else if(!es[0].isIntersecting)stop()},{threshold:.5}).observe(track)}
 }
-/* Pencil estimator */
+/* Estimator: Census C30 Table 3 (months start to completion by project value, completions 2024 to 2025) */
 var f=document.querySelector('[data-calc]');
 if(f){var o=function(n){return f.querySelector('[data-o="'+n+'"]')};
- function calc(){var u=+f.units.value,st=+f.stories.value,m=f.querySelector('input[name=market]:checked').value;
-  var conv=10+st*1.2+u/50+(m==='New York City'?4:0);conv=Math.round(conv);
-  var lo=Math.round(conv*.5),hi=Math.round(conv*.8);
-  o('units').textContent=u;o('stories').textContent=st;o('conv').textContent=conv;o('kit').textContent=lo+' to '+hi;o('save').textContent=conv-lo;
-  var max=Math.max(conv,60);o('barconv').style.width=(conv/max*100)+'%';o('barkit').style.width=(lo/max*100)+'%';
-  o('cta').href='/contact/?type=pilot&units='+u+'&stories='+st+'&market='+encodeURIComponent(m)}
+ var A=[[1.5,12.1],[4,14.9],[7.5,18.3],[31.6,24.8],[133.3,36.3]],NE=21.9/18.9,PER_HOME=0.5,CAP=48;
+ function months(v){var L=Math.log10;if(v<=A[0][0])return A[0][1];
+  for(var i=1;i<A.length;i++){if(v<=A[i][0]){var t=(L(v)-L(A[i-1][0]))/(L(A[i][0])-L(A[i-1][0]));return A[i-1][1]+t*(A[i][1]-A[i-1][1])}}
+  var k=A.length-1,sl=(A[k][1]-A[k-1][1])/(L(A[k][0])-L(A[k-1][0]));return A[k][1]+sl*(L(v)-L(A[k][0]))}
+ function calc(){var u=+f.units.value,m=f.querySelector('input[name=market]:checked').value;
+  var conv=Math.round(Math.min(CAP,months(u*PER_HOME)*NE)),lo=Math.round(conv*.5),hi=Math.round(conv*.8);
+  o('units').textContent=u;o('conv').textContent=conv;o('kit').textContent=lo+' to '+hi;o('save').textContent=conv-lo;
+  o('barconv').style.width=(conv/CAP*100)+'%';o('barkit').style.width=(hi/CAP*100)+'%';o('barkit').style.setProperty('--lo',(lo/hi*100)+'%');
+  o('cta').href='/contact/?type=pilot&units='+u+'&market='+encodeURIComponent(m)}
  f.addEventListener('input',calc);calc();
 }
 })();
