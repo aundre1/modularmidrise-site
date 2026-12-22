@@ -6,7 +6,7 @@ function setSel(k){sel=k;document.querySelectorAll('.kit').forEach(function(el){
 if(document.querySelector('.kit[data-sel="1"]')){sel=1}
 document.addEventListener('click',function(e){
  var t=e.target.closest('[data-theme-toggle]');
- if(t){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',n);document.documentElement.style.background=n==='dark'?'#050605':'#FBFDFA';try{localStorage.setItem('mm-theme-v4',n)}catch(e){}}
+ if(t){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',n);document.documentElement.style.background=n==='dark'?'#050605':'#FBFDFA';try{localStorage.setItem('mm-theme-v5',n)}catch(e){}}
  var tab=e.target.closest('[data-view]');if(tab){tab.parentNode.querySelectorAll('[data-view]').forEach(function(b){b.setAttribute('aria-selected',String(b===tab))})}
  var c=e.target.closest('[data-comp]');if(c){var k=+c.dataset.comp;setSel(k===sel?-1:k)}
  var p=e.target.closest('svg [data-k]');if(p){setSel(+p.getAttribute('data-k'))}
